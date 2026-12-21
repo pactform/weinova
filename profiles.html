@@ -255,6 +255,28 @@
 <!-- Rendered by JS from exact PDF 13 profiles -->
 </div>
 </section>
+<!-- 2026 ARCHITECTURAL COLOR CARD (92 SWATCH PLATES) -->
+<section class="max-w-[1440px] mx-auto px-6 md:px-14 py-24 md:py-32 border-t border-hairline" id="color-card-gallery">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+<div>
+<p class="text-[13px] text-muted mb-3">2026 V8 Color Card · 92 Swatch Plates</p>
+<h2 class="font-display font-light text-[34px] md:text-[46px] leading-[1.08] tracking-[-0.02em]">
+            2026 Architectural Color Card.
+          </h2>
+<p class="mt-4 text-[15px] text-muted max-w-[540px] leading-[1.7]">
+            Explore all 92 full-height V8 surface swatch plates. Click any plate to inspect in full view.
+          </p>
+</div>
+<div class="flex flex-wrap gap-5 border-b border-hairline pb-3 text-[13px]">
+<button class="cc-filter text-ink border-b border-ink pb-1 cursor-pointer" data-range="1-24" type="button">Plates 01–24</button>
+<button class="cc-filter text-muted hover:text-ink pb-1 cursor-pointer" data-range="25-48" type="button">Plates 25–48</button>
+<button class="cc-filter text-muted hover:text-ink pb-1 cursor-pointer" data-range="49-72" type="button">Plates 49–72</button>
+<button class="cc-filter text-muted hover:text-ink pb-1 cursor-pointer" data-range="73-92" type="button">Plates 73–92</button>
+<button class="cc-filter text-muted hover:text-ink pb-1 cursor-pointer" data-range="1-92" type="button">All 92</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-5" id="color-card-grid"></div>
+</section>
 </main>
   <footer class="bg-paper text-ink border-t border-hairline">
 <div class="max-w-[1440px] mx-auto px-6 md:px-14 pt-20 pb-12">
@@ -716,6 +738,132 @@
       successBox.classList.add('hidden');
     });
   
+  </script>
+<div class="fixed inset-0 z-50 hidden bg-ink/90 flex items-center justify-center p-4 md:p-8" id="color-card-lightbox" role="dialog" aria-modal="true" aria-label="Color card plate preview">
+<div class="w-full max-w-[1100px] h-full flex flex-col justify-between gap-4">
+<div class="flex items-center justify-between gap-4 text-paper border-b border-white/15 pb-3 shrink-0">
+<span class="font-display text-[15px] tracking-[0.04em]" id="cc-lightbox-label">Plate 01 / 92</span>
+<div class="flex items-center gap-5 text-[13px]">
+<button class="border-b border-white/60 pb-0.5 hover:border-white transition-colors cursor-pointer" id="cc-lightbox-inquire" type="button">Request Swatch</button>
+<button class="hover:opacity-65 transition-opacity cursor-pointer" id="cc-lightbox-close" type="button">Close ×</button>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center gap-3 md:gap-6 min-h-0">
+<button class="shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-prev" type="button">← Prev</button>
+<div class="flex-1 h-full flex items-center justify-center min-w-0">
+<img alt="WEINOVA 2026 V8 Color Card Plate" class="max-h-[82vh] max-w-full w-auto object-contain border border-white/15 bg-concrete" id="cc-lightbox-img" src=""/>
+</div>
+<button class="shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-next" type="button">Next →</button>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const TOTAL_PLATES = 92;
+      const grid = document.getElementById('color-card-grid');
+      const filters = document.querySelectorAll('.cc-filter');
+      const lightbox = document.getElementById('color-card-lightbox');
+      const lbImg = document.getElementById('cc-lightbox-img');
+      const lbLabel = document.getElementById('cc-lightbox-label');
+      const lbClose = document.getElementById('cc-lightbox-close');
+      const lbPrev = document.getElementById('cc-lightbox-prev');
+      const lbNext = document.getElementById('cc-lightbox-next');
+      const lbInquire = document.getElementById('cc-lightbox-inquire');
+      let currentPlate = 1;
+
+      function pad3(n) {
+        return String(n).padStart(3, '0');
+      }
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+      function plateSrc(n) {
+        return './assets/color-card/page_' + pad3(n) + '.jpg';
+      }
+
+      function renderRange(rangeStr) {
+        if (!grid) return;
+        const parts = rangeStr.split('-');
+        const start = parseInt(parts[0], 10);
+        const end = parseInt(parts[1], 10);
+        let html = '';
+        for (let i = start; i <= end; i++) {
+          const p2 = pad2(i);
+          html +=
+            '<button type="button" class="cc-card img-zoom text-left cursor-pointer group" data-plate="' + i + '">' +
+            '<div class="overflow-hidden bg-concrete border border-hairline aspect-[17/40]">' +
+            '<img src="' + plateSrc(i) + '" alt="WEINOVA 2026 V8 Color Card Plate ' + p2 + '" loading="lazy" class="w-full h-full object-cover"/>' +
+            '</div>' +
+            '<div class="mt-2.5 flex items-center justify-between text-[12px] text-muted">' +
+            '<span>Plate ' + p2 + '</span>' +
+            '<span class="opacity-0 group-hover:opacity-100 transition-opacity text-ink">View →</span>' +
+            '</div>' +
+            '</button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function openLightbox(plateNum) {
+        currentPlate = plateNum;
+        if (currentPlate < 1) currentPlate = TOTAL_PLATES;
+        if (currentPlate > TOTAL_PLATES) currentPlate = 1;
+        lbImg.src = plateSrc(currentPlate);
+        lbImg.alt = 'WEINOVA 2026 V8 Color Card Plate ' + pad2(currentPlate);
+        lbLabel.textContent = 'Plate ' + pad2(currentPlate) + ' / ' + TOTAL_PLATES;
+        lightbox.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+      }
+
+      if (grid) {
+        renderRange('1-24');
+        grid.addEventListener('click', (e) => {
+          const card = e.target.closest('.cc-card');
+          if (!card) return;
+          const plate = parseInt(card.dataset.plate, 10);
+          if (!isNaN(plate)) openLightbox(plate);
+        });
+      }
+
+      filters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const range = btn.dataset.range;
+          renderRange(range);
+          filters.forEach((b) => {
+            const active = b.dataset.range === range;
+            b.classList.toggle('text-ink', active);
+            b.classList.toggle('border-b', active);
+            b.classList.toggle('border-ink', active);
+            b.classList.toggle('text-muted', !active);
+          });
+        });
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(currentPlate - 1));
+      if (lbNext) lbNext.addEventListener('click', () => openLightbox(currentPlate + 1));
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      if (lbInquire) {
+        lbInquire.addEventListener('click', () => {
+          closeLightbox();
+          const inqModal = document.getElementById('inquiry-modal');
+          if (inqModal) inqModal.classList.remove('hidden');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentPlate - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentPlate + 1);
+      });
+    })();
   </script>
 <script defer="" src="./assets/scroll-anim.js"></script>
 </body>

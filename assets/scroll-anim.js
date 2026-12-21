@@ -13,7 +13,7 @@
     document.documentElement.classList.add('sa-ready');
 
     const EXCLUDED_SELECTOR =
-      '#site-header, #inquiry-modal, #download-toast, #mobile-menu';
+      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox';
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -152,11 +152,22 @@
         registerElement(card, { media: true, delay: (i % 6) * 65 });
       });
 
-      // 3. Image frames (excluding hero bg image and finish card images)
+      // 2b. Color card swatch plates (profiles.html)
+      const colorCardGrid = main.querySelector('#color-card-grid');
+      const registerColorCards = () => {
+        if (!colorCardGrid) return;
+        colorCardGrid.querySelectorAll('.cc-card').forEach((card, i) => {
+          registerElement(card, { media: true, delay: (i % 6) * 55 });
+        });
+      };
+      registerColorCards();
+
+      // 3. Image frames (excluding hero bg image, finish card, and color card images)
       const images = main.querySelectorAll('img');
       images.forEach((img) => {
         if (img === heroBgImg) return;
         if (img.closest('.finish-card')) return;
+        if (img.closest('.cc-card')) return;
 
         let target = img;
         const overflowParent = img.closest('.overflow-hidden');
@@ -280,6 +291,15 @@
           window.requestAnimationFrame(checkInitialViewport);
         });
         mo.observe(grilleGrid, { childList: true });
+      }
+
+      // Observe dynamic range tab updates on profiles.html color card grid
+      if (colorCardGrid) {
+        const ccMo = new MutationObserver(() => {
+          registerColorCards();
+          window.requestAnimationFrame(checkInitialViewport);
+        });
+        ccMo.observe(colorCardGrid, { childList: true });
       }
     }
 
