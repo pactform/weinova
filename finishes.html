@@ -138,7 +138,7 @@
             2026 Architectural Color Card.
           </h1>
 <p class="mt-4 text-[15px] text-muted max-w-[540px] leading-[1.7]">
-            Explore 84 curated V8 surface swatch plates organized across 6 material series — Wood Grain, Solid Color, Texture, Metal, Cloth Pattern, and Special. Click any plate to inspect full size.
+            Explore 136 curated V8 surface swatch plates (Premium Living &amp; Designer Series) organized across 6 material series — Wood Grain, Solid Color, Texture, Metal, Cloth Pattern, and Special. Click any plate to inspect full size.
           </p>
 </div>
 <div class="flex flex-wrap gap-5 border-b border-hairline pb-3 text-[13px]">
@@ -656,34 +656,69 @@
 <script>
     (function () {
       const SERIES = [
-        { id: 'wood', num: '01', name: 'Wood Grain Series', start: 4, end: 30 },
-        { id: 'solid', num: '02', name: 'Solid Color Series', start: 32, end: 43 },
-        { id: 'texture', num: '03', name: 'Texture Series', start: 45, end: 57 },
-        { id: 'metal', num: '04', name: 'Metal Series', start: 59, end: 62 },
-        { id: 'cloth', num: '05', name: 'Cloth Pattern Series', start: 64, end: 75 },
-        { id: 'special', num: '06', name: 'Special Series', start: 77, end: 92 },
+        {
+          id: 'wood', num: '01', name: 'Wood Grain Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 1, start: 4, end: 30 },
+            { prefix: 'd_', codePrefix: 'D', codeStart: 1, start: 4, end: 18 },
+          ],
+        },
+        {
+          id: 'solid', num: '02', name: 'Solid Color Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 28, start: 32, end: 43 },
+            { prefix: 'd_', codePrefix: 'D', codeStart: 16, start: 20, end: 35 },
+          ],
+        },
+        {
+          id: 'texture', num: '03', name: 'Texture Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 40, start: 45, end: 57 },
+          ],
+        },
+        {
+          id: 'metal', num: '04', name: 'Metal Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 53, start: 59, end: 62 },
+          ],
+        },
+        {
+          id: 'cloth', num: '05', name: 'Cloth Pattern Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 57, start: 64, end: 75 },
+            { prefix: 'd_', codePrefix: 'D', codeStart: 32, start: 37, end: 57 },
+          ],
+        },
+        {
+          id: 'special', num: '06', name: 'Special Series',
+          ranges: [
+            { prefix: 'page_', codePrefix: 'P', codeStart: 69, start: 77, end: 92 },
+          ],
+        },
       ];
 
       function pad3(n) { return String(n).padStart(3, '0'); }
       function pad2(n) { return String(n).padStart(2, '0'); }
-      function plateSrc(n) { return './assets/color-card/page_' + pad3(n) + '.jpg?v=2'; }
+      function plateSrc(prefix, n) { return './assets/color-card/' + prefix + pad3(n) + '.jpg?v=2'; }
 
       const allSwatches = [];
-      let codeNum = 1;
       SERIES.forEach((s) => {
         s.items = [];
-        for (let p = s.start; p <= s.end; p++) {
-          const item = {
-            index: allSwatches.length,
-            code: 'P' + pad2(codeNum++),
-            page: p,
-            seriesId: s.id,
-            seriesName: s.name,
-            src: plateSrc(p),
-          };
-          s.items.push(item);
-          allSwatches.push(item);
-        }
+        s.ranges.forEach((r) => {
+          let num = r.codeStart;
+          for (let p = r.start; p <= r.end; p++) {
+            const item = {
+              index: allSwatches.length,
+              code: r.codePrefix + pad2(num++),
+              page: p,
+              seriesId: s.id,
+              seriesName: s.name,
+              src: plateSrc(r.prefix, p),
+            };
+            s.items.push(item);
+            allSwatches.push(item);
+          }
+        });
       });
 
       const container = document.getElementById('color-card-groups');
