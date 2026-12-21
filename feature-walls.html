@@ -112,7 +112,7 @@
 <section class="max-w-[1440px] mx-auto px-6 md:px-14 py-20 md:py-28" id="feature-walls-gallery">
 <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 md:mb-16">
 <div>
-<p class="text-[13px] text-muted mb-3">Five-Star Custom Background Walls · 135 Architectural Plates</p>
+<p class="text-[13px] text-muted mb-3">Five-Star Custom Background Walls · 292 Architectural Artworks</p>
 <h1 class="font-display font-light text-[38px] md:text-[54px] leading-[1.06] tracking-[-0.02em]">
           Custom Feature Walls.
         </h1>
@@ -123,10 +123,10 @@
 <!-- Main Collection Switcher -->
 <div class="flex flex-wrap gap-3 shrink-0">
 <button class="fw-tab bg-ink text-paper border border-ink px-5 py-3 text-[13px] tracking-[0.03em] transition-colors cursor-pointer" data-collection="pet" type="button">
-          PET Marble Murals (102)
+          PET Marble Murals (183)
         </button>
 <button class="fw-tab bg-paper text-ink border border-hairline hover:border-ink px-5 py-3 text-[13px] tracking-[0.03em] transition-colors cursor-pointer" data-collection="artistic" type="button">
-          Artistic Murals (33)
+          Artistic Murals (109)
         </button>
 </div>
 </div>
@@ -324,28 +324,28 @@
       successBox.classList.add('hidden');
     });
 
-    // Feature Walls Data
+    // Feature Walls Data (292 cleanly cropped artworks)
     const COLLECTIONS = {
       pet: {
         title: 'PET UHD Infinite-Link Marble Series',
         prefix: 'pet_',
         series: [
-          { id: 'gilded', num: '01', name: 'Gilded Series', desc: 'Continuous-vein white and gold luxury marble elevations.', start: 3, end: 26 },
-          { id: 'white', num: '02', name: 'White Marble Series', desc: 'Bright Carrara and alabaster veining with seamless joints.', start: 27, end: 36 },
-          { id: 'bluish-green', num: '03', name: 'Bluish Green Series', desc: 'Deep ocean blue and emerald jade continuous mineral slabs.', start: 37, end: 54 },
-          { id: 'pandora', num: '04', name: 'Pandora Series', desc: 'Expressive crystalline Pandora stone patterns for statement walls.', start: 55, end: 64 },
-          { id: 'gray-black', num: '05', name: 'Gray & Black Series', desc: 'Monolithic charcoal, ink black, and silver-veined stone walls.', start: 65, end: 82 },
-          { id: 'exotic', num: '06', name: 'Exotic Stone Series', desc: 'Rare veined marble and dramatic mineral compositions.', start: 83, end: 96 },
-          { id: 'uhd-pattern', num: '07', name: 'UHD Color & Pattern Series', desc: 'High-definition botanical, geometric, and bespoke PET motifs.', start: 97, end: 104 },
+          { id: 'gilded', num: '01', name: 'Gilded Series', desc: 'Continuous-vein white and gold luxury marble elevations.', count: 40 },
+          { id: 'white', num: '02', name: 'White Marble Series', desc: 'Bright Carrara and alabaster veining with seamless joints.', count: 14 },
+          { id: 'bluish-green', num: '03', name: 'Bluish Green Series', desc: 'Deep ocean blue and emerald jade continuous mineral slabs.', count: 28 },
+          { id: 'pandora', num: '04', name: 'Pandora Series', desc: 'Expressive crystalline Pandora stone patterns for statement walls.', count: 17 },
+          { id: 'gray-black', num: '05', name: 'Gray & Black Series', desc: 'Monolithic charcoal, ink black, and silver-veined stone walls.', count: 29 },
+          { id: 'exotic', num: '06', name: 'Exotic Stone Series', desc: 'Rare veined marble and dramatic mineral compositions.', count: 24 },
+          { id: 'uhd-pattern', num: '07', name: 'UHD Color & Pattern Series', desc: 'High-definition botanical, geometric, and bespoke PET motifs.', count: 31 },
         ],
       },
       artistic: {
         title: 'Artistic Custom Feature Wall Murals',
-        prefix: 'gen_',
+        prefix: 'art_',
         series: [
-          { id: 'oriental', num: '01', name: 'Oriental & Botanical Murals', desc: 'Modern Chinese heritage compositions with room previews and colorways.', start: 2, end: 19 },
-          { id: 'landscape', num: '02', name: 'Ink Landscape Murals', desc: 'Serene misty mountain ink-wash murals scaled to your exact elevation.', start: 20, end: 25 },
-          { id: 'stone-backdrop', num: '03', name: 'Architectural Stone Backdrops', desc: 'Calm marble and natural stone living and dining wall pairings.', start: 26, end: 34 },
+          { id: 'oriental', num: '01', name: 'Oriental & Botanical Murals', desc: 'Modern Chinese heritage compositions and floral motifs.', count: 66 },
+          { id: 'landscape', num: '02', name: 'Ink Landscape Murals', desc: 'Serene misty mountain ink-wash murals scaled to your exact elevation.', count: 21 },
+          { id: 'stone-backdrop', num: '03', name: 'Architectural Stone Backdrops', desc: 'Calm marble and natural stone living and dining wall backdrops.', count: 22 },
         ],
       },
     };
@@ -371,13 +371,13 @@
       let plateCounter = 1;
       col.series.forEach((s) => {
         s.items = [];
-        for (let p = s.start; p <= s.end; p++) {
+        for (let i = 1; i <= s.count; i++) {
           const item = {
             index: list.length,
-            code: (colKey === 'pet' ? 'PET-' : 'ART-') + pad2(plateCounter++),
+            code: (colKey === 'pet' ? 'PET-' : 'ART-') + pad3(plateCounter++),
             seriesId: s.id,
             seriesName: s.name,
-            src: './assets/feature-walls/' + col.prefix + pad3(p) + '.jpg',
+            src: './assets/feature-walls/' + col.prefix + s.id + '_' + pad3(i) + '.jpg',
           };
           s.items.push(item);
           list.push(item);
@@ -406,7 +406,7 @@
       groupsEl.innerHTML = visible.map((s) => {
         const cards = s.items.map((item) => (
           '<button type="button" class="fw-card img-zoom text-left cursor-pointer group" data-idx="' + item.index + '">' +
-            '<div class="overflow-hidden bg-concrete border border-hairline aspect-[4/3]">' +
+            '<div class="overflow-hidden bg-concrete border border-hairline aspect-[16/9]">' +
               '<img src="' + item.src + '" alt="' + item.seriesName + ' ' + item.code + '" loading="lazy" class="w-full h-full object-cover"/>' +
             '</div>' +
             '<div class="mt-2.5 flex items-center justify-between text-[12px] text-muted">' +
