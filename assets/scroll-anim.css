@@ -68,3 +68,64 @@ html.sa-ready .sa-item.sa-media.sa-visible {
     transition: none !important;
   }
 }
+
+/* Global Mobile & Desktop Responsiveness Polish */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+#mobile-menu {
+  max-height: calc(100vh - 72px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Horizontal scrollable filter strips on narrow phones */
+@media (max-width: 639px) {
+  #fw-subfilters,
+  .cc-filter-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 10px;
+  }
+  #fw-subfilters::-webkit-scrollbar,
+  .cc-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  #fw-subfilters > button,
+  .cc-filter-bar > button {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Full-width lightbox image on mobile with prev/next stacked below */
+  #fw-lightbox .lb-stage,
+  #color-card-lightbox .lb-stage {
+    flex-direction: column;
+    gap: 12px;
+  }
+  #fw-lightbox .lb-img-wrap,
+  #color-card-lightbox .lb-img-wrap {
+    order: 1;
+    width: 100%;
+  }
+  #fw-lightbox .lb-img-wrap img,
+  #color-card-lightbox .lb-img-wrap img {
+    max-height: 66vh;
+  }
+  #fw-lightbox .lb-nav-mobile,
+  #color-card-lightbox .lb-nav-mobile {
+    order: 2;
+  }
+}
+
+/* Show subtle carousel arrows on touch devices (no hover) */
+@media (hover: none) {
+  .carousel-arrows {
+    opacity: 0.7 !important;
+  }
+}

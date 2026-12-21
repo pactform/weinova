@@ -157,7 +157,7 @@
             136 V8 surface swatches across 6 series. Click any plate to inspect.
           </p>
 </div>
-<div class="flex flex-wrap gap-5 border-b border-hairline pb-3 text-[13px]">
+<div class="cc-filter-bar flex flex-wrap gap-5 border-b border-hairline pb-3 text-[13px]">
 <button class="cc-series-filter text-ink border-b border-ink pb-1 cursor-pointer" data-series="wood" type="button">Wood Grain</button>
 <button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="solid" type="button">Solid Color</button>
 <button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="texture" type="button">Texture</button>
@@ -191,8 +191,8 @@
 </main>
   <footer class="bg-paper text-ink border-t border-hairline">
 <div class="max-w-[1440px] mx-auto px-6 md:px-14 pt-16 pb-12">
-<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-hairline">
-<div class="md:col-span-5">
+<div class="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10 pb-14 md:pb-16 border-b border-hairline">
+<div class="col-span-2 md:col-span-5">
 <p class="font-display text-[24px] md:text-[30px] font-light leading-[1.2] max-w-[340px]">
             Specify WEINOVA for your next project.
           </p>
@@ -201,7 +201,7 @@
             Request Sample Box
           </button>
 </div>
-<div class="md:col-span-2 md:col-start-7 text-[13px] space-y-2.5">
+<div class="col-span-1 md:col-span-2 md:col-start-7 text-[13px] space-y-2.5">
 <div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Pages</div>
 <div><a class="hover:opacity-60 cursor-pointer" href="index.html">Home</a></div>
 <div><a class="hover:opacity-60 cursor-pointer" href="systems.html">Systems</a></div>
@@ -210,13 +210,13 @@
 <div><a class="hover:opacity-60 cursor-pointer" href="pet-marble-murals.html">PET Marble Murals</a></div>
 <div><a class="hover:opacity-60 cursor-pointer" href="artistic-murals.html">Artistic Murals</a></div>
 </div>
-<div class="md:col-span-2 text-[13px] space-y-2.5">
+<div class="col-span-1 md:col-span-2 text-[13px] space-y-2.5">
 <div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Resources</div>
 <div><a class="hover:opacity-60 cursor-pointer" href="custom-height.html">Custom Height</a></div>
 <div><a class="hover:opacity-60 cursor-pointer" href="catalogs.html">Catalogs</a></div>
 <div><a class="hover:opacity-60 cursor-pointer" href="3d-mockup.html">3D Mockup</a></div>
 </div>
-<div class="md:col-span-2 text-[13px] space-y-2.5">
+<div class="col-span-2 md:col-span-2 text-[13px] space-y-2.5">
 <div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Export Desk</div>
 <div class="flex items-center gap-2 text-muted"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>China</span></div>
 <div class="flex items-center gap-2 text-muted"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 010 18M12 3a13 13 0 000 18"/></svg><span>Worldwide</span></div>
@@ -224,7 +224,7 @@
 </div>
 </div>
 <div class="pt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-<div class="font-display font-light text-[44px] sm:text-[68px] md:text-[92px] leading-none tracking-[0.14em] text-ink/90 select-none">
+<div class="font-display font-light text-[38px] sm:text-[68px] md:text-[92px] leading-none tracking-[0.14em] text-ink/90 select-none">
           WEINOVA
         </div>
 <div class="text-[12px] text-muted pb-2">
@@ -663,12 +663,16 @@
 <button class="hover:opacity-65 transition-opacity cursor-pointer" id="cc-lightbox-close" type="button">Close ×</button>
 </div>
 </div>
-<div class="flex-1 flex items-center justify-center gap-3 md:gap-6 min-h-0">
-<button class="shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-prev" type="button">← Prev</button>
-<div class="flex-1 h-full flex items-center justify-center min-w-0">
+<div class="lb-stage flex-1 flex items-center justify-center gap-3 md:gap-6 min-h-0">
+<button class="hidden sm:inline-flex shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-prev" type="button">← Prev</button>
+<div class="lb-img-wrap flex-1 h-full flex items-center justify-center min-w-0">
 <img alt="WEINOVA 2026 V8 Color Card Swatch" class="max-h-[82vh] max-w-full w-auto object-contain border border-white/15 bg-concrete" id="cc-lightbox-img" src=""/>
 </div>
-<button class="shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-next" type="button">Next →</button>
+<button class="hidden sm:inline-flex shrink-0 bg-paper/10 hover:bg-paper hover:text-ink text-paper border border-white/25 px-3 md:px-4 py-2.5 text-[12px] tracking-[0.04em] transition-colors cursor-pointer" id="cc-lightbox-next" type="button">Next →</button>
+<div class="lb-nav-mobile flex sm:hidden items-center justify-center gap-4 w-full shrink-0">
+<button class="flex-1 bg-paper/10 text-paper border border-white/25 py-2.5 text-[12px] tracking-[0.04em] cursor-pointer" id="cc-lightbox-prev-m" type="button">← Prev</button>
+<button class="flex-1 bg-paper/10 text-paper border border-white/25 py-2.5 text-[12px] tracking-[0.04em] cursor-pointer" id="cc-lightbox-next-m" type="button">Next →</button>
+</div>
 </div>
 </div>
 </div>
@@ -824,6 +828,16 @@
       if (lbClose) lbClose.addEventListener('click', closeLightbox);
       if (lbPrev) lbPrev.addEventListener('click', () => openLightbox(currentIdx - 1));
       if (lbNext) lbNext.addEventListener('click', () => openLightbox(currentIdx + 1));
+      document.getElementById('cc-lightbox-prev-m')?.addEventListener('click', () => openLightbox(currentIdx - 1));
+      document.getElementById('cc-lightbox-next-m')?.addEventListener('click', () => openLightbox(currentIdx + 1));
+      if (lightbox) {
+        let touchX = 0;
+        lightbox.addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+        lightbox.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchX;
+          if (Math.abs(dx) > 40) openLightbox(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+        }, { passive: true });
+      }
       if (lightbox) {
         lightbox.addEventListener('click', (e) => {
           if (e.target === lightbox) closeLightbox();
