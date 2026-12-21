@@ -144,8 +144,7 @@
           </p>
 </div>
 <div class="flex flex-wrap gap-5 border-b border-hairline pb-3 text-[13px]">
-<button class="cc-series-filter text-ink border-b border-ink pb-1 cursor-pointer" data-series="all" type="button">All Series</button>
-<button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="wood" type="button">Wood Grain</button>
+<button class="cc-series-filter text-ink border-b border-ink pb-1 cursor-pointer" data-series="wood" type="button">Wood Grain</button>
 <button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="solid" type="button">Solid Color</button>
 <button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="texture" type="button">Texture</button>
 <button class="cc-series-filter text-muted hover:text-ink pb-1 cursor-pointer" data-series="metal" type="button">Metal</button>
@@ -782,7 +781,7 @@
       }
 
       if (container) {
-        renderSeries('all');
+        renderSeries('wood');
         container.addEventListener('click', (e) => {
           const card = e.target.closest('.cc-card');
           if (!card) return;

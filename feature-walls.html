@@ -388,9 +388,10 @@
 
     function renderSubfilters() {
       const col = COLLECTIONS[activeCollection];
-      const btns = [{ id: 'all', label: 'All Series' }].concat(
-        col.series.map((s) => ({ id: s.id, label: s.name.replace(' Series', '').replace(' Murals', '') + ' (' + s.items.length + ')' }))
-      );
+      const btns = col.series.map((s) => ({
+        id: s.id,
+        label: s.name.replace(' Series', '').replace(' Murals', '') + ' (' + s.items.length + ')',
+      }));
       subfiltersEl.innerHTML = btns.map((b) => {
         const active = b.id === activeSeries;
         const cls = active
@@ -437,7 +438,7 @@
 
     function switchCollection(colKey) {
       activeCollection = colKey;
-      activeSeries = 'all';
+      activeSeries = COLLECTIONS[colKey].series[0].id;
       flatItems = buildItems(colKey);
       tabBtns.forEach((b) => {
         const active = b.dataset.collection === colKey;
