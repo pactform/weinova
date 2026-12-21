@@ -100,11 +100,11 @@
 <a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="profiles" href="profiles.html">Profiles</a>
 <a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="finishes" href="finishes.html">Finishes</a>
 <div class="relative group py-2">
-<a class="page-trigger nav-link inline-flex items-center gap-1 hover:opacity-65 transition-opacity cursor-pointer" data-page="feature-walls" href="feature-walls.html#pet">Feature Walls <span class="text-[10px] opacity-60">▾</span></a>
+<a class="page-trigger nav-link inline-flex items-center gap-1 hover:opacity-65 transition-opacity cursor-pointer" data-page="feature-walls" href="pet-marble-murals.html">Feature Walls <span class="text-[10px] opacity-60">▾</span></a>
 <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full pt-1 z-50 min-w-[200px]">
 <div class="bg-paper text-ink border border-hairline py-1.5">
-<a class="block px-4 py-2.5 text-[13px] hover:bg-concrete transition-colors" href="feature-walls.html#pet">PET Marble Murals</a>
-<a class="block px-4 py-2.5 text-[13px] hover:bg-concrete transition-colors" href="feature-walls.html#artistic">Artistic Murals</a>
+<a class="block px-4 py-2.5 text-[13px] hover:bg-concrete transition-colors" href="pet-marble-murals.html">PET Marble Murals</a>
+<a class="block px-4 py-2.5 text-[13px] hover:bg-concrete transition-colors" href="artistic-murals.html">Artistic Murals</a>
 </div>
 </div>
 </div>
@@ -131,8 +131,8 @@
 <div class="py-1 border-b border-hairline">
 <div class="text-left text-[15px] text-ink">Feature Walls</div>
 <div class="mt-2 pl-3 flex flex-col gap-2 text-[14px] text-muted">
-<a class="hover:text-ink" href="feature-walls.html#pet">PET Marble Murals</a>
-<a class="hover:text-ink" href="feature-walls.html#artistic">Artistic Murals</a>
+<a class="hover:text-ink" href="pet-marble-murals.html">PET Marble Murals</a>
+<a class="hover:text-ink" href="artistic-murals.html">Artistic Murals</a>
 </div>
 </div>
 <a class="page-trigger text-left py-1 border-b border-hairline" data-page="elevation" href="custom-height.html">Custom Height</a>
@@ -246,9 +246,9 @@
 </div>
 </div></div>
 </section>
-<!-- Curated Page Directory / Hero-Style Collection Carousel -->
-<section class="max-w-[1440px] mx-auto px-6 md:px-14 py-24 md:py-32 border-b border-hairline">
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+<!-- Curated Page Directory / Full-Bleed Hero-Style Collection Carousel -->
+<section class="w-full border-b border-hairline">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pt-24 md:pt-28 pb-10 md:pb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div>
 <p class="text-[13px] text-muted mb-3">Curated Directory</p>
 <h2 class="font-display font-light text-[34px] md:text-[46px] leading-[1.08] tracking-[-0.02em]">
@@ -260,86 +260,97 @@
         </p>
 </div>
 <div class="w-full" id="collection-carousel">
-<div class="relative w-full h-[460px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-ink border border-hairline select-none">
+<div class="group/carousel relative w-full h-[92vh] min-h-[580px] overflow-hidden bg-ink select-none">
 <!-- Slides -->
 <div class="col-slide absolute inset-0 transition-all duration-700 ease-out opacity-100 scale-100 z-10" data-index="0">
 <img alt="Exploded 3D architectural honeycomb panel" class="w-full h-full object-cover object-center" src="./assets/images/04_exploded_honeycomb.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-<div class="absolute inset-x-0 bottom-0 p-7 sm:p-10 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-[580px]">
 <div class="text-[11px] uppercase tracking-[0.14em] text-white/65 mb-2.5">01 / 05 · Core Architecture</div>
-<h3 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-paper">Systems &amp; 3D Anatomy</h3>
+<h3 class="font-display font-light text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-paper">Systems &amp; 3D Anatomy</h3>
 <p class="mt-3 text-[14px] sm:text-[15px] leading-[1.65] text-white/80">Honeycomb panels, three laminated board cores, and curved cross sections engineered for oversized spans.</p>
-<a class="mt-6 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="systems.html">
+<a class="mt-7 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="systems.html">
                     Explore Systems <span aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 </div>
+</div>
 <div class="col-slide absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-[1.03] pointer-events-none z-0" data-index="1">
 <img alt="Curved fluted wood slat architectural lobby" class="w-full h-full object-cover object-center" src="./assets/images/12_profile_semi_circle.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-<div class="absolute inset-x-0 bottom-0 p-7 sm:p-10 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-[580px]">
 <div class="text-[11px] uppercase tracking-[0.14em] text-white/65 mb-2.5">02 / 05 · Architectural Relief</div>
-<h3 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-paper">Profiles &amp; 13 Fluted Grilles</h3>
+<h3 class="font-display font-light text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-paper">Profiles &amp; 13 Fluted Grilles</h3>
 <p class="mt-3 text-[14px] sm:text-[15px] leading-[1.65] text-white/80">Acoustic slats, flexible semi circle curves, sculpted relief, and full W128 to W195 grille specs.</p>
-<a class="mt-6 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="profiles.html">
+<a class="mt-7 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="profiles.html">
                     Explore Profiles <span aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 </div>
+</div>
 <div class="col-slide absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-[1.03] pointer-events-none z-0" data-index="2">
 <img alt="WEINOVA 2026 Architectural Color Card wood grain laminate" class="w-full h-full object-cover object-center" src="./assets/images/15_finish_wood.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-<div class="absolute inset-x-0 bottom-0 p-7 sm:p-10 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-[580px]">
 <div class="text-[11px] uppercase tracking-[0.14em] text-white/65 mb-2.5">03 / 05 · Surface Collection</div>
-<h3 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-paper">2026 Architectural Color Card</h3>
+<h3 class="font-display font-light text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-paper">2026 Architectural Color Card</h3>
 <p class="mt-3 text-[14px] sm:text-[15px] leading-[1.65] text-white/80">136 curated V8 surface swatches across Wood Grain, Solid Color, Texture, Metal, Cloth Pattern, and Special Series.</p>
-<a class="mt-6 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="finishes.html">
+<a class="mt-7 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="finishes.html">
                     View Color Card <span aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 </div>
+</div>
 <div class="col-slide absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-[1.03] pointer-events-none z-0" data-index="3">
 <img alt="WEINOVA PET UHD Infinite-Link Marble Feature Wall" class="w-full h-full object-cover object-center" src="./assets/feature-walls/pet_gilded_001.jpg"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-<div class="absolute inset-x-0 bottom-0 p-7 sm:p-10 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-[580px]">
 <div class="text-[11px] uppercase tracking-[0.14em] text-white/65 mb-2.5">04 / 05 · Five-Star Background Walls</div>
-<h3 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-paper">Custom Feature Walls</h3>
+<h3 class="font-display font-light text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-paper">PET Marble &amp; Artistic Feature Walls</h3>
 <p class="mt-3 text-[14px] sm:text-[15px] leading-[1.65] text-white/80">PET UHD continuous-vein marble slabs and artistic custom murals engineered for seamless statement walls.</p>
-<a class="mt-6 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="feature-walls.html#pet">
+<a class="mt-7 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="pet-marble-murals.html">
                     Explore Feature Walls <span aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 </div>
+</div>
 <div class="col-slide absolute inset-0 transition-all duration-700 ease-out opacity-0 scale-[1.03] pointer-events-none z-0" data-index="4">
 <img alt="Tall architectural floor to ceiling oak wall elevation" class="w-full h-full object-cover object-center" src="./assets/images/23_height_3500mm.webp"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10"></div>
-<div class="absolute inset-x-0 bottom-0 p-7 sm:p-10 md:p-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/10"></div>
+<div class="absolute inset-x-0 bottom-0">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pb-14 md:pb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
 <div class="max-w-[580px]">
 <div class="text-[11px] uppercase tracking-[0.14em] text-white/65 mb-2.5">05 / 05 · Elevation Engineering</div>
-<h3 class="font-display font-light text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] tracking-[-0.02em] text-paper">Custom Floor to Ceiling Heights</h3>
+<h3 class="font-display font-light text-[30px] sm:text-[40px] lg:text-[48px] leading-[1.08] tracking-[-0.02em] text-paper">Custom Floor to Ceiling Heights</h3>
 <p class="mt-3 text-[14px] sm:text-[15px] leading-[1.65] text-white/80">Uninterrupted panels from 1.5 m up to 4.5 m with zero horizontal joints across residences and grand lobbies.</p>
-<a class="mt-6 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="custom-height.html">
+<a class="mt-7 inline-flex items-center gap-3 bg-paper text-ink px-6 py-3 text-[13px] tracking-[0.04em] font-medium hover:bg-concrete transition-colors cursor-pointer" href="custom-height.html">
                     Explore Custom Heights <span aria-hidden="true">→</span>
 </a>
 </div>
 </div>
 </div>
-<!-- Prev / Next Controls -->
-<div class="absolute bottom-7 right-7 sm:bottom-10 sm:right-10 md:bottom-14 md:right-14 z-20 flex items-center gap-2">
-<button aria-label="Previous collection slide" class="w-11 h-11 flex items-center justify-center border border-white/40 bg-black/30 text-paper hover:bg-paper hover:text-ink transition-colors cursor-pointer" id="col-prev" type="button">←</button>
-<button aria-label="Next collection slide" class="w-11 h-11 flex items-center justify-center border border-white/40 bg-black/30 text-paper hover:bg-paper hover:text-ink transition-colors cursor-pointer" id="col-next" type="button">→</button>
+</div>
+<!-- Subtle Borderless Prev / Next Controls -->
+<div class="absolute bottom-14 md:bottom-20 right-6 md:right-14 z-20 flex items-center gap-3 opacity-25 group-hover/carousel:opacity-80 transition-opacity duration-300">
+<button aria-label="Previous collection slide" class="w-9 h-9 flex items-center justify-center bg-transparent text-white/60 hover:text-white text-[18px] transition-colors cursor-pointer" id="col-prev" type="button">←</button>
+<button aria-label="Next collection slide" class="w-9 h-9 flex items-center justify-center bg-transparent text-white/60 hover:text-white text-[18px] transition-colors cursor-pointer" id="col-next" type="button">→</button>
 </div>
 </div>
 <!-- Clickable Index Bar -->
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-x border-b border-hairline bg-paper">
+<div class="bg-paper border-b border-hairline">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
 <button class="col-dot text-left px-4 py-4 border-t-2 border-ink text-ink transition-colors cursor-pointer hover:bg-concrete/60" data-index="0" type="button">
 <div class="text-[10px] uppercase tracking-[0.1em] text-bronze">01</div>
 <div class="mt-1 text-[13px] font-medium truncate">Systems &amp; Anatomy</div>
@@ -360,6 +371,7 @@
 <div class="text-[10px] uppercase tracking-[0.1em] text-muted">05</div>
 <div class="mt-1 text-[13px] font-medium truncate">Custom Heights</div>
 </button>
+</div>
 </div>
 </div>
 </section>
@@ -425,7 +437,8 @@
 <div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="systems" href="systems.html">Systems &amp; Anatomy</a></div>
 <div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="profiles" href="profiles.html">Profiles &amp; 13 Grilles</a></div>
 <div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="finishes" href="finishes.html">175 Finishes</a></div>
-<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="feature-walls" href="feature-walls.html">Custom Feature Walls</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="feature-walls" href="pet-marble-murals.html">PET Marble Murals</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="feature-walls" href="artistic-murals.html">Artistic Murals</a></div>
 </div>
 <div class="md:col-span-2 text-[13px] space-y-2.5">
 <div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Resources</div>
