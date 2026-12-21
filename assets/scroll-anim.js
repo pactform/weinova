@@ -152,11 +152,14 @@
         registerElement(card, { media: true, delay: (i % 6) * 65 });
       });
 
-      // 2b. Color card swatch plates (profiles.html)
-      const colorCardGrid = main.querySelector('#color-card-grid');
+      // 2b. Color card swatch plates grouped by series (finishes.html)
+      const colorCardGroups = main.querySelector('#color-card-groups');
       const registerColorCards = () => {
-        if (!colorCardGrid) return;
-        colorCardGrid.querySelectorAll('.cc-card').forEach((card, i) => {
+        if (!colorCardGroups) return;
+        colorCardGroups.querySelectorAll('.cc-group-header').forEach((hdr) => {
+          registerElement(hdr, { delay: 0 });
+        });
+        colorCardGroups.querySelectorAll('.cc-card').forEach((card, i) => {
           registerElement(card, { media: true, delay: (i % 6) * 55 });
         });
       };
@@ -293,13 +296,13 @@
         mo.observe(grilleGrid, { childList: true });
       }
 
-      // Observe dynamic range tab updates on profiles.html color card grid
-      if (colorCardGrid) {
+      // Observe dynamic series tab updates on finishes.html color card groups
+      if (colorCardGroups) {
         const ccMo = new MutationObserver(() => {
           registerColorCards();
           window.requestAnimationFrame(checkInitialViewport);
         });
-        ccMo.observe(colorCardGrid, { childList: true });
+        ccMo.observe(colorCardGroups, { childList: true });
       }
     }
 
