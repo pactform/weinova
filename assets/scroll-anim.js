@@ -1,4 +1,4 @@
-/* WEINOVA — Bidirectional Scroll Reveal Controller */
+﻿/* WEINOVA — Bidirectional Scroll Reveal Controller */
 (function () {
   'use strict';
 
@@ -13,7 +13,7 @@
     document.documentElement.classList.add('sa-ready');
 
     const EXCLUDED_SELECTOR =
-      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox, #fw-lightbox, #mb-dock, #mb-studio';
+      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox, #fw-lightbox';
 
     const observer = new IntersectionObserver(
       (entries) => {
