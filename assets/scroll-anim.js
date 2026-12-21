@@ -13,7 +13,7 @@
     document.documentElement.classList.add('sa-ready');
 
     const EXCLUDED_SELECTOR =
-      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox';
+      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox, #fw-lightbox';
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -165,12 +165,26 @@
       };
       registerColorCards();
 
-      // 3. Image frames (excluding hero bg image, finish card, and color card images)
+      // 2c. Feature wall plates grouped by series (feature-walls.html)
+      const fwGroups = main.querySelector('#fw-groups');
+      const registerFwCards = () => {
+        if (!fwGroups) return;
+        fwGroups.querySelectorAll('.fw-group-header').forEach((hdr) => {
+          registerElement(hdr, { delay: 0 });
+        });
+        fwGroups.querySelectorAll('.fw-card').forEach((card, i) => {
+          registerElement(card, { media: true, delay: (i % 3) * 70 });
+        });
+      };
+      registerFwCards();
+
+      // 3. Image frames (excluding hero bg image, finish card, color card, and feature wall images)
       const images = main.querySelectorAll('img');
       images.forEach((img) => {
         if (img === heroBgImg) return;
         if (img.closest('.finish-card')) return;
         if (img.closest('.cc-card')) return;
+        if (img.closest('.fw-card')) return;
 
         let target = img;
         const overflowParent = img.closest('.overflow-hidden');
@@ -303,6 +317,15 @@
           window.requestAnimationFrame(checkInitialViewport);
         });
         ccMo.observe(colorCardGroups, { childList: true });
+      }
+
+      // Observe dynamic tab/filter updates on feature-walls.html
+      if (fwGroups) {
+        const fwMo = new MutationObserver(() => {
+          registerFwCards();
+          window.requestAnimationFrame(checkInitialViewport);
+        });
+        fwMo.observe(fwGroups, { childList: true });
       }
     }
 
