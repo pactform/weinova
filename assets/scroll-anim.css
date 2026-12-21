@@ -1,0 +1,70 @@
+/* WEINOVA — Bidirectional Scroll Reveal Animations
+ * Hidden states are scoped under html.sa-ready so content stays visible if JS is disabled.
+ */
+
+html.sa-ready .sa-item {
+  will-change: opacity, transform;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+/* Scrolled past off the top of the viewport */
+html.sa-ready .sa-item.sa-above {
+  opacity: 0;
+  transform: translate3d(0, -26px, 0);
+  transition-delay: 0ms;
+}
+
+/* Currently inside the viewport */
+html.sa-ready .sa-item.sa-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: var(--sa-delay, 0ms);
+}
+
+/* Distinct motion for pictures / media containers (vertical rise + subtle scale) */
+html.sa-ready .sa-item.sa-media {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0) scale(0.955);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: 0ms;
+}
+
+html.sa-ready .sa-item.sa-media.sa-above {
+  opacity: 0;
+  transform: translate3d(0, -28px, 0) scale(0.965);
+  transition-delay: 0ms;
+}
+
+html.sa-ready .sa-item.sa-media.sa-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: var(--sa-delay, 0ms);
+}
+
+/* Hero background subtle scroll parallax */
+.sa-hero-img {
+  will-change: transform, opacity;
+  transition: opacity 120ms linear;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html.sa-ready .sa-item,
+  html.sa-ready .sa-item.sa-above,
+  html.sa-ready .sa-item.sa-visible,
+  html.sa-ready .sa-item.sa-media,
+  html.sa-ready .sa-item.sa-media.sa-above,
+  html.sa-ready .sa-item.sa-media.sa-visible,
+  .sa-hero-img {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
