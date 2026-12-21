@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -412,32 +412,35 @@
 
     // 2. COMPLETE 13 FLUTED GRILLE PROFILES (EXACT PDF CATALOG DATA)
     const grilleProfiles = [
-      { code: 'W128', name: 'Small Slim Grille', dims: '128 × 9 × 3000 mm', cat: 'square', desc: 'Fine, narrow fluted rhythm ideal for subtle textured vertical accents and doors.' },
-      { code: 'W148', name: 'Low Profile Flat Slat', dims: '148 × 10 × 3000 mm', cat: 'square', desc: 'Shallow flat faced slats delivering a restrained linear surface profile.' },
-      { code: 'W156', name: 'Medium Square Slat', dims: '156 × 22 × 3000 mm', cat: 'square', desc: 'Deep 22 mm square ribs creating pronounced architectural shadow lines.' },
-      { code: 'W140 Mini', name: 'Mini Narrow Square Slat', dims: '140 × 16 × 3000 mm', cat: 'square', desc: 'Tightly spaced mini square slats for refined residential and hospitality walls.' },
-      { code: 'W195', name: 'Wide Architectural Slat', dims: '195 × 16 × 3000 mm', cat: 'square', desc: 'Broad asymmetric slat spacing crafted for grand contemporary feature walls.' },
-      { code: 'W144', name: 'Classic Square Slat', dims: '144 × 20 × 3000 mm', cat: 'square', desc: 'Balanced 20 mm deep square grille matched seamlessly to primary wall panels.' },
-      { code: 'W116', name: 'Tall Arch Convex Grille', dims: '116 × 20 × 3000 mm', cat: 'convex', desc: 'Elevated rounded convex ribs bringing sculptural softness to tall elevations.' },
-      { code: 'W50', name: 'Curved Single Bar', dims: '55 × 23 × 3000 mm', cat: 'convex', desc: 'Standalone deep curved slat profile for custom spacing and curved transitions.' },
-      { code: 'W140 Round', name: 'Small Semi Circle Grille', dims: '140 × 16 × 3000 mm', cat: 'convex', desc: 'Compact half round scalloped slats that soften directional interior daylight.' },
-      { code: 'W165', name: 'Large Semi Circle Grille', dims: '165 × 20 × 3000 mm', cat: 'convex', desc: 'Bold half round convex arches suited to hotel lobbies and curved columns.' },
-      { code: 'W60', name: 'Single Concave Arc', dims: '60 × 13 × 3000 mm', cat: 'concave', desc: 'Minimal single concave flute for refined trim transitions and recessed reveals.' },
-      { code: 'W140 Concave', name: 'Inner Concave Arc Grille', dims: '140 × 12 × 3000 mm', cat: 'concave', desc: 'Repeating inward scalloped flutes offering quiet, gallery grade relief.' },
-      { code: 'W145', name: 'Wave Ripple Grille', dims: '145 × 14 × 3000 mm', cat: 'concave', desc: 'Dynamic flowing wave profile that shifts light and shadow across feature walls.' },
+      { code: 'W128', name: 'Small Slim Grille', dims: '128 × 9 × 3000 mm', cat: 'square', diagram: './assets/grilles/w128.png', desc: 'Fine, narrow fluted rhythm ideal for subtle textured vertical accents and doors.' },
+      { code: 'W148', name: 'Low Profile Flat Slat', dims: '148 × 10 × 3000 mm', cat: 'square', diagram: './assets/grilles/w148.png', desc: 'Shallow flat faced slats delivering a restrained linear surface profile.' },
+      { code: 'W156', name: 'Medium Square Slat', dims: '156 × 22 × 3000 mm', cat: 'square', diagram: './assets/grilles/w156.png', desc: 'Deep 22 mm square ribs creating pronounced architectural shadow lines.' },
+      { code: 'W140 Mini', name: 'Mini Narrow Square Slat', dims: '140 × 16 × 3000 mm', cat: 'square', diagram: './assets/grilles/w140_mini.png', desc: 'Tightly spaced mini square slats for refined residential and hospitality walls.' },
+      { code: 'W195', name: 'Wide Architectural Slat', dims: '195 × 16 × 3000 mm', cat: 'square', diagram: './assets/grilles/w195.png', desc: 'Broad asymmetric slat spacing crafted for grand contemporary feature walls.' },
+      { code: 'W144', name: 'Classic Square Slat', dims: '144 × 20 × 3000 mm', cat: 'square', diagram: './assets/grilles/w144.png', desc: 'Balanced 20 mm deep square grille matched seamlessly to primary wall panels.' },
+      { code: 'W116', name: 'Tall Arch Convex Grille', dims: '116 × 20 × 3000 mm', cat: 'convex', diagram: './assets/grilles/w116.png', desc: 'Elevated rounded convex ribs bringing sculptural softness to tall elevations.' },
+      { code: 'W50', name: 'Curved Single Bar', dims: '55 × 23 × 3000 mm', cat: 'convex', diagram: './assets/grilles/w50.png', desc: 'Standalone deep curved slat profile for custom spacing and curved transitions.' },
+      { code: 'W140 Round', name: 'Small Semi Circle Grille', dims: '140 × 16 × 3000 mm', cat: 'convex', diagram: './assets/grilles/w140_round.png', desc: 'Compact half round scalloped slats that soften directional interior daylight.' },
+      { code: 'W165', name: 'Large Semi Circle Grille', dims: '165 × 20 × 3000 mm', cat: 'convex', diagram: './assets/grilles/w165.png', desc: 'Bold half round convex arches suited to hotel lobbies and curved columns.' },
+      { code: 'W60', name: 'Single Concave Arc', dims: '60 × 13 × 3000 mm', cat: 'concave', diagram: './assets/grilles/w60.png', desc: 'Minimal single concave flute for refined trim transitions and recessed reveals.' },
+      { code: 'W140 Concave', name: 'Inner Concave Arc Grille', dims: '140 × 12 × 3000 mm', cat: 'concave', diagram: './assets/grilles/w140_concave.png', desc: 'Repeating inward scalloped flutes offering quiet, gallery grade relief.' },
+      { code: 'W145', name: 'Wave Ripple Grille', dims: '145 × 14 × 3000 mm', cat: 'concave', diagram: './assets/grilles/w145.png', desc: 'Dynamic flowing wave profile that shifts light and shadow across feature walls.' },
     ];
 
     const grilleGrid = document.getElementById('grille-spec-grid');
     function renderGrilles(filter) {
       const list = filter === 'all' ? grilleProfiles : grilleProfiles.filter((g) => g.cat === filter);
       grilleGrid.innerHTML = list.map((g) => `
-        <div class="bg-concrete border border-hairline p-7 flex flex-col justify-between">
+        <div class="bg-concrete border border-hairline p-6 sm:p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-hairline">
               <span class="font-display text-[22px] font-medium text-ink">${g.code}</span>
               <span class="text-[12px] text-bronze">${g.dims}</span>
             </div>
-            <h3 class="mt-4 font-display text-[17px] font-normal text-ink">${g.name}</h3>
+            <div class="mt-5 bg-paper border border-hairline px-5 py-5 h-[96px] flex items-center justify-center">
+              <img src="${g.diagram}" alt="${g.code} cross section diagram" class="max-h-full max-w-full object-contain" loading="lazy"/>
+            </div>
+            <h3 class="mt-5 font-display text-[17px] font-normal text-ink">${g.name}</h3>
             <p class="mt-2 text-[13px] text-muted leading-[1.65]">${g.desc}</p>
           </div>
           <div class="mt-5 pt-3 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">

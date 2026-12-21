@@ -159,38 +159,41 @@
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
 <!-- 3D Viewport Stage Host -->
-<div class="lg:col-span-8 h-[360px] sm:h-[480px] lg:h-[600px]" id="studio-3d-host">
-<div class="w-full h-full relative bg-concrete border border-hairline overflow-hidden select-none" id="mockup-dropzone">
+<div class="lg:col-span-8 relative border border-hairline bg-paper sm:h-[480px] lg:h-[600px]" id="studio-3d-host">
+<div class="w-full h-[320px] sm:h-full relative bg-concrete overflow-hidden select-none" id="mockup-dropzone">
 <canvas class="w-full h-full block cursor-grab active:cursor-grabbing" id="weinova-3d-canvas"></canvas>
-<!-- Top Left Model Label -->
-<div class="absolute top-5 left-5 bg-paper/90 border border-hairline px-4 py-2 pointer-events-none">
-<div class="text-[10px] uppercase tracking-[0.12em] text-muted">Active 3D Mockup</div>
-<div class="font-display text-[14px] text-ink mt-0.5" id="mockup-active-label">Living Room Interior 3D</div>
-</div>
-<!-- Top Right Viewport Tools -->
-<div class="absolute top-5 right-5 flex items-center gap-2">
-<button class="bg-paper/90 text-ink border border-hairline px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors" id="btn-3d-rotate" type="button">
-              Auto Rotate
-            </button>
-<button class="bg-paper/90 text-ink border border-hairline px-3.5 py-2 text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors" id="btn-3d-reset" type="button">
-              Reset View
-            </button>
-</div>
-<!-- Bottom Controls & Interior Camera Angles -->
-<div class="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3">
-<div class="flex flex-wrap items-center gap-1.5" id="interior-cam-bar">
-<button class="cam-preset-btn bg-ink text-paper border border-ink px-3 py-1.5 text-[11px] uppercase tracking-[0.06em] cursor-pointer transition-colors" data-cam="main" type="button">Main Room</button>
-<button class="cam-preset-btn bg-paper/90 text-ink border border-hairline px-3 py-1.5 text-[11px] uppercase tracking-[0.06em] hover:border-ink cursor-pointer transition-colors" data-cam="tv" type="button">TV Wall</button>
-<button class="cam-preset-btn bg-paper/90 text-ink border border-hairline px-3 py-1.5 text-[11px] uppercase tracking-[0.06em] hover:border-ink cursor-pointer transition-colors" data-cam="sofa" type="button">Sofa &amp; Window</button>
-</div>
-<div class="bg-paper/90 border border-hairline px-3.5 py-1.5 text-[11px] text-ink pointer-events-none" id="mockup-finish-badge">
-              Drag to Look Around · Scroll to Zoom
-            </div>
-</div>
 <!-- Drag Overlay -->
 <div class="hidden absolute inset-0 bg-ink/80 text-paper flex flex-col items-center justify-center z-20 pointer-events-none" id="mockup-drag-overlay">
 <div class="font-display text-[26px] font-light">Drop 3D Model Here</div>
 <p class="mt-2 text-[13px] text-white/75">Supports binary .GLB and .GLTF files</p>
+</div>
+</div>
+<!-- Top Left Model Label (Desktop overlay) -->
+<div class="hidden sm:block sm:absolute sm:top-5 sm:left-5 bg-paper/90 border border-hairline px-4 py-2 pointer-events-none z-10">
+<div class="text-[10px] uppercase tracking-[0.12em] text-muted">Active 3D Mockup</div>
+<div class="font-display text-[14px] text-ink mt-0.5" id="mockup-active-label">Living Room Interior 3D</div>
+</div>
+<!-- Responsive Control Dock (Below canvas on mobile, floating HUD on desktop) -->
+<div class="bg-paper border-t border-hairline p-3.5 space-y-2 sm:p-0 sm:space-y-0 sm:bg-transparent sm:border-0">
+<!-- Camera Angles & Interaction Hint -->
+<div class="sm:absolute sm:bottom-5 sm:left-5 sm:right-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 z-10">
+<div class="grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5" id="interior-cam-bar">
+<button class="cam-preset-btn bg-ink text-paper border border-ink px-2 sm:px-3 py-2 sm:py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.06em] cursor-pointer transition-colors text-center" data-cam="main" type="button">Main Room</button>
+<button class="cam-preset-btn bg-paper/90 text-ink border border-hairline px-2 sm:px-3 py-2 sm:py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.06em] hover:border-ink cursor-pointer transition-colors text-center" data-cam="tv" type="button">TV Wall</button>
+<button class="cam-preset-btn bg-paper/90 text-ink border border-hairline px-2 sm:px-3 py-2 sm:py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.06em] hover:border-ink cursor-pointer transition-colors text-center" data-cam="sofa" type="button">Sofa</button>
+</div>
+<div class="hidden sm:block bg-paper/90 border border-hairline px-3.5 py-1.5 text-[11px] text-ink pointer-events-none" id="mockup-finish-badge">
+              Drag to Look Around · Scroll to Zoom
+            </div>
+</div>
+<!-- Viewport Tools -->
+<div class="sm:absolute sm:top-5 sm:right-5 grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 z-10">
+<button class="bg-paper/90 text-ink border border-hairline px-3 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors text-center" id="btn-3d-rotate" type="button">
+              Auto Rotate
+            </button>
+<button class="bg-paper/90 text-ink border border-hairline px-3 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors text-center" id="btn-3d-reset" type="button">
+              Reset View
+            </button>
 </div>
 </div>
 </div>
