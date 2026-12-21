@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profiles & 13 Fluted Grilles | WEINOVA</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F5F1',
+            concrete: '#ECEAE4',
+            ink: '#141414',
+            muted: '#6E6B65',
+            hairline: '#DFDDD6',
+            bronze: '#9E8668',
+          },
+          fontFamily: {
+            display: ['Manrope', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    * {
+      border-radius: 0px !important;
+    }
+    body {
+      background-color: #F6F5F1;
+      color: #141414;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Manrope', sans-serif;
+    }
+    .craft-row {
+      transition: background-color 200ms ease, padding-left 200ms ease;
+    }
+    .craft-row.active {
+      background-color: #ECEAE4;
+      padding-left: 1rem;
+    }
+    .nav-solid {
+      background-color: rgba(246, 245, 241, 0.97);
+      border-bottom: 1px solid #DFDDD6;
+      color: #141414;
+    }
+    .nav-hero {
+      background-color: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F6F5F1;
+    }
+    .nav-link.active {
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+    }
+    .img-zoom img {
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-zoom:hover img {
+      transform: scale(1.03);
+    }
+    .fade-photo {
+      transition: opacity 240ms ease;
+    }
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+    }
+  </style>
+<script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-ink selection:bg-ink selection:text-paper">
+  <header class="fixed top-0 left-0 right-0 z-40 transition-colors duration-300 nav-solid" id="site-header">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 h-[72px] flex items-center justify-between">
+<a class="page-trigger font-display text-[17px] tracking-[0.26em] font-medium uppercase cursor-pointer" data-page="home" href="index.html">
+        WEINOVA
+      </a>
+<nav class="hidden md:flex items-center gap-8 text-[13px] tracking-[0.03em]">
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="systems" href="systems.html">Systems</a>
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer active" data-page="profiles" href="profiles.html">Profiles</a>
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="finishes" href="finishes.html">Finishes</a>
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="elevation" href="custom-height.html">Custom Height</a>
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="catalogs" href="catalogs.html">Catalogs</a>
+<a class="page-trigger nav-link hover:opacity-65 transition-opacity cursor-pointer" data-page="mockup" href="3d-mockup.html">3D Mockup</a>
+</nav>
+<div class="flex items-center gap-5">
+<button class="text-[13px] tracking-[0.04em] border-b border-current pb-0.5 hover:opacity-65 transition-opacity cursor-pointer" id="open-inquiry-nav" type="button">
+          Inquire
+        </button>
+<button aria-label="Toggle menu" class="md:hidden text-[12px] tracking-[0.06em] border border-current px-3 py-1 cursor-pointer" id="mobile-menu-btn" type="button">
+          Menu
+        </button>
+</div>
+</div>
+<!-- Mobile Dropdown -->
+<div class="hidden md:hidden bg-paper text-ink border-b border-hairline px-6 py-6" id="mobile-menu">
+<div class="flex flex-col gap-4 text-[15px] text-left">
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="home" href="index.html">Home</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="systems" href="systems.html">Systems &amp; Anatomy</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="profiles" href="profiles.html">Profiles &amp; Fluted Grilles</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="finishes" href="finishes.html">Material Finishes</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="elevation" href="custom-height.html">Custom Height</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="catalogs" href="catalogs.html">Color Card &amp; Catalogs</a>
+<a class="page-trigger text-left py-1 border-b border-hairline" data-page="mockup" href="3d-mockup.html">3D Mockup Studio</a>
+<button class="mt-2 bg-ink text-paper text-[13px] tracking-[0.04em] py-3 text-center" id="open-inquiry-mobile" type="button">
+          Request Sample Box
+        </button>
+</div>
+</div>
+</header>
+  <main class="page-view active pt-[72px]" id="page-profiles">
+<!-- Tactile Surface & Profile Gallery -->
+<section class="max-w-[1440px] mx-auto px-6 md:px-14 py-20 md:py-28 border-b border-hairline">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 md:mb-20">
+<div>
+<p class="text-[13px] text-muted mb-3">Architectural Relief</p>
+<h1 class="font-display font-light text-[38px] md:text-[54px] leading-[1.06] tracking-[-0.02em]">
+            Profiles &amp; Tactile Surfaces.
+          </h1>
+<p class="mt-4 text-[15px] text-muted max-w-[540px] leading-[1.7]">
+            Over 13 same color grille and fluted profiles (standard 3,000 mm length) matched seamlessly to your primary wall panel, alongside acoustic slats, flexible semi circle curves, trapezoidal ribs, and sculpted textures.
+          </p>
+</div>
+<div class="flex flex-wrap gap-6 border-b border-hairline pb-3 text-[13px]">
+<button class="profile-filter text-ink border-b border-ink pb-1 cursor-pointer" data-filter="all" type="button">All Profiles</button>
+<button class="profile-filter text-muted hover:text-ink pb-1 cursor-pointer" data-filter="slats" type="button">Acoustic &amp; Slats</button>
+<button class="profile-filter text-muted hover:text-ink pb-1 cursor-pointer" data-filter="flexible" type="button">Curved &amp; Flexible</button>
+<button class="profile-filter text-muted hover:text-ink pb-1 cursor-pointer" data-filter="textured" type="button">Sculpted &amp; Textured</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14" id="profiles-grid">
+<article class="profile-card img-zoom" data-cat="slats">
+<div class="overflow-hidden bg-concrete aspect-[4/3]">
+<img alt="Wooden Slat Acoustic Wall Panel in warm oak over charcoal acoustic felt" class="w-full h-full object-cover" src="./assets/images/10_profile_wooden_slat.jpg"/>
+</div>
+<div class="mt-5 pt-4 border-t border-hairline">
+<div class="flex items-baseline justify-between gap-3">
+<h2 class="font-display text-[20px] font-normal">Wooden Slat Acoustic</h2>
+<span class="text-[12px] text-muted">Acoustic Felt</span>
+</div>
+<p class="mt-2 text-[14px] text-muted leading-[1.65]">
+              Natural oak slats bonded onto sound absorbing charcoal felt for warm rhythm and balanced room acoustics.
+            </p>
+</div>
+</article>
+<article class="profile-card img-zoom" data-cat="slats">
+<div class="overflow-hidden bg-concrete aspect-[4/3]">
+<img alt="Triangular Slat Wall Panel with crisp geometric prism ridges" class="w-full h-full object-cover" src="./assets/images/11_profile_triangular.jpg"/>
+</div>
+<div class="mt-5 pt-4 border-t border-hairline">
+<div class="flex items-baseline justify-between gap-3">
+<h2 class="font-display text-[20px] font-normal">Triangular Slat</h2>
+<span class="text-[12px] text-muted">Geometric Prism</span>
+</div>
+<p class="mt-2 text-[14px] text-muted leading-[1.65]">
+              Sharp faceted triangular profiles that create shifting architectural light and shadow across feature walls.
+            </p>
+</div>
+</article>
+<article class="profile-card img-zoom" data-cat="flexible">
+<div class="overflow-hidden bg-concrete aspect-[4/3]">
+<img alt="Flexible Semi Circle Wall Panel wrapping smoothly around a curved corner" class="w-full h-full object-cover" src="./assets/images/12_profile_semi_circle.jpg"/>
+</div>
+<div class="mt-5 pt-4 border-t border-hairline">
+<div class="flex items-baseline justify-between gap-3">
+<h2 class="font-display text-[20px] font-normal">Flexible Semi Circle</h2>
+<span class="text-[12px] text-bronze">Bendable Tambour</span>
+</div>
+<p class="mt-2 text-[14px] text-muted leading-[1.65]">
+              Half round scalloped profiles on a flexible backing engineered to wrap round columns and curved walls effortlessly.
+            </p>
+</div>
+</article>
+<article class="profile-card img-zoom" data-cat="slats">
+<div class="overflow-hidden bg-concrete aspect-[4/3]">
+<img alt="Trapezoidal Wall Panel in warm walnut with angled flat topped ridges" class="w-full h-full object-cover" src="./assets/images/13_profile_trapezoidal.jpg"/>
+</div>
+<div class="mt-5 pt-4 border-t border-hairline">
+<div class="flex items-baseline justify-between gap-3">
+<h2 class="font-display text-[20px] font-normal">Trapezoidal Wall Panel</h2>
+<span class="text-[12px] text-muted">Beveled Rib</span>
+</div>
+<p class="mt-2 text-[14px] text-muted leading-[1.65]">
+              Angled flat topped ribs with deep shadow grooves offering bold linear relief for lobbies and executive suites.
+            </p>
+</div>
+</article>
+<article class="profile-card img-zoom" data-cat="textured">
+<div class="overflow-hidden bg-concrete aspect-[4/3]">
+<img alt="Sculpted Textured Wall Panel with chiseled travertine fluted surface" class="w-full h-full object-cover" src="./assets/images/14_profile_sculpted.jpg"/>
+</div>
+<div class="mt-5 pt-4 border-t border-hairline">
+<div class="flex items-baseline justify-between gap-3">
+<h2 class="font-display text-[20px] font-normal">Sculpted Textured Surface</h2>
+<span class="text-[12px] text-muted">3D Relief</span>
+</div>
+<p class="mt-2 text-[14px] text-muted leading-[1.65]">
+              Tactile chiseled stone and organic fluted relief panels crafted for serene, gallery grade interior walls.
+            </p>
+</div>
+</article>
+<article class="profile-card bg-concrete border border-hairline p-8 flex flex-col justify-between min-h-[280px]" data-cat="all">
+<div>
+<div class="text-[12px] text-muted">Bespoke Fabrication</div>
+<h2 class="mt-3 font-display text-[24px] font-light leading-[1.25]">
+              Need a custom groove, radius, or surface texture?
+            </h2>
+<p class="mt-3 text-[14px] text-muted leading-[1.65]">
+              Every profile can be customized in any of our 175 surface finishes and matched to exact floor to ceiling heights.
+            </p>
+</div>
+<button class="mt-8 self-start text-[13px] border-b border-ink pb-0.5 hover:opacity-65 transition-opacity cursor-pointer" id="open-inquiry-profiles" type="button">
+            Request Profile Samples →
+          </button>
+</article>
+</div>
+</section>
+<!-- COMPLETE 13 SAME COLOR FLUTED GRILLE PROFILE SPECIFICATION CATALOG -->
+<section class="max-w-[1440px] mx-auto px-6 md:px-14 py-24 md:py-32">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+<div>
+<p class="text-[13px] text-muted mb-3">Standard 3,000 mm Length · Same Color Matched</p>
+<h2 class="font-display font-light text-[34px] md:text-[46px] leading-[1.08] tracking-[-0.02em]">
+            13 Fluted Grille Specifications.
+          </h2>
+</div>
+<div class="flex flex-wrap gap-6 border-b border-hairline pb-3 text-[13px]">
+<button class="grille-filter text-ink border-b border-ink pb-1 cursor-pointer" data-gfilter="all" type="button">All 13 Profiles</button>
+<button class="grille-filter text-muted hover:text-ink pb-1 cursor-pointer" data-gfilter="square" type="button">Square &amp; Flat Slats</button>
+<button class="grille-filter text-muted hover:text-ink pb-1 cursor-pointer" data-gfilter="convex" type="button">Semi Circle &amp; Convex</button>
+<button class="grille-filter text-muted hover:text-ink pb-1 cursor-pointer" data-gfilter="concave" type="button">Concave &amp; Wave</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="grille-spec-grid">
+<!-- Rendered by JS from exact PDF 13 profiles -->
+</div>
+</section>
+</main>
+  <footer class="bg-paper text-ink border-t border-hairline">
+<div class="max-w-[1440px] mx-auto px-6 md:px-14 pt-20 pb-12">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-20 border-b border-hairline">
+<div class="md:col-span-5">
+<p class="font-display text-[26px] md:text-[32px] font-light leading-[1.2] max-w-[380px]">
+            Specify WEINOVA for your next interior elevation.
+          </p>
+<button class="mt-6 bg-ink text-paper px-6 py-3 text-[13px] tracking-[0.04em] hover:bg-ink/85 transition-colors cursor-pointer" id="open-inquiry-footer" type="button">
+            Request Sample Box &amp; Specs
+          </button>
+</div>
+<div class="md:col-span-2 md:col-start-7 text-[13px] space-y-2.5">
+<div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Pages</div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="home" href="index.html">Home</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="systems" href="systems.html">Systems &amp; Anatomy</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="profiles" href="profiles.html">Profiles &amp; 13 Grilles</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="finishes" href="finishes.html">175 Finishes</a></div>
+</div>
+<div class="md:col-span-2 text-[13px] space-y-2.5">
+<div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Resources</div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="elevation" href="custom-height.html">Custom Heights</a></div>
+<div><a class="page-trigger hover:opacity-60 cursor-pointer" data-page="catalogs" href="catalogs.html">Color Card &amp; Catalogs</a></div>
+</div>
+<div class="md:col-span-2 text-[13px] space-y-2.5">
+<div class="text-[11px] uppercase tracking-[0.08em] text-muted mb-3">Export Desk</div>
+<div class="text-muted">Manufacturing: China</div>
+<div class="text-muted">Shipping: Worldwide</div>
+<div class="text-ink pt-1">spec@weinova.com</div>
+</div>
+</div>
+<div class="pt-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="font-display font-light text-[44px] sm:text-[68px] md:text-[92px] leading-none tracking-[0.14em] text-ink/90 select-none">
+          WEINOVA
+        </div>
+<div class="text-[12px] text-muted pb-2">
+          © 2026 WEINOVA Architectural Surfaces
+        </div>
+</div>
+</div>
+</footer>
+  <div class="fixed bottom-6 right-6 z-50 hidden bg-ink text-paper border border-white/20 px-6 py-4 max-w-[360px]" id="download-toast">
+<div class="text-[11px] uppercase tracking-[0.08em] text-bronze">Catalog Ready</div>
+<p class="mt-1 text-[13px] leading-[1.5] text-paper" id="download-toast-text"></p>
+</div>
+  <div class="fixed inset-0 z-50 hidden" id="inquiry-modal">
+<div class="absolute inset-0 bg-black/55" id="inquiry-backdrop"></div>
+<div class="relative ml-auto w-full max-w-[520px] h-full bg-paper text-ink border-l border-hairline overflow-y-auto p-8 md:p-12 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-hairline pb-5">
+<span class="text-[12px] text-muted">Sample &amp; Project Inquiry</span>
+<button class="text-[13px] hover:opacity-60 cursor-pointer" id="close-inquiry" type="button">Close ×</button>
+</div>
+<h3 class="mt-8 font-display font-light text-[30px] leading-[1.15]">
+          Request a WEINOVA Architectural Sample Box.
+        </h3>
+<p class="mt-3 text-[14px] text-muted leading-[1.65]">
+          Select your preferred systems and finishes. Shipped directly from our China export desk to architects, designers, and project contractors worldwide.
+        </p>
+<form class="mt-8 space-y-6" id="inquiry-form">
+<div>
+<label class="block text-[12px] text-muted mb-2.5">System Interest</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="sys-pick border border-ink bg-ink text-paper py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Honeycomb Panels" type="button">Honeycomb Panels</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Wall Panel Systems" type="button">Wall Panel Systems</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Curved &amp; Bent Panels" type="button">Curved &amp; Bent Panels</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="13 Fluted Grille Profiles" type="button">13 Fluted Grille Profiles</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[12px] text-muted mb-1.5" for="inq-name">Name / Studio</label>
+<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-name" placeholder="e.g. Studio Forma" required="" type="text"/>
+</div>
+<div>
+<label class="block text-[12px] text-muted mb-1.5" for="inq-country">Destination Country</label>
+<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-country" placeholder="e.g. Indonesia / UAE / US" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-[12px] text-muted mb-1.5" for="inq-email">Work Email</label>
+<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-email" placeholder="studio@domain.com" required="" type="email"/>
+</div>
+<div>
+<label class="block text-[12px] text-muted mb-1.5" for="inq-height">Target Ceiling Height</label>
+<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-height" placeholder="e.g. 3.5m floor to ceiling" type="text"/>
+</div>
+</div>
+<button class="w-full bg-ink text-paper py-3.5 text-[13px] tracking-[0.04em] hover:bg-ink/85 transition-colors cursor-pointer" type="submit">
+            Submit Specification Request
+          </button>
+</form>
+<div class="hidden mt-8 border border-ink bg-concrete p-6" id="inquiry-success">
+<div class="text-[12px] text-bronze font-medium">Request Logged</div>
+<p class="mt-2 text-[14px] leading-[1.65] text-ink" id="inquiry-success-msg"></p>
+<button class="mt-5 text-[12px] border-b border-ink pb-0.5 cursor-pointer" id="inquiry-reset" type="button">
+            Submit Another Request
+          </button>
+</div>
+</div>
+<div class="pt-10 text-[11px] text-muted">
+        WEINOVA Export Desk · Direct China Dispatch
+      </div>
+</div>
+</div>
+  <script>
+
+    // 1. MULTI-PAGE ROUTER
+    let currentPage = 'profiles';
+    const header = document.getElementById('site-header');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const pageViews = document.querySelectorAll('.page-view');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateHeaderAppearance() {
+      if (currentPage === 'home' && window.scrollY <= 40) {
+        header.classList.remove('nav-solid');
+        header.classList.add('nav-hero');
+      } else {
+        header.classList.remove('nav-hero');
+        header.classList.add('nav-solid');
+      }
+    }
+
+    function navigateTo(pageKey) {
+      const target = document.getElementById(`page-${pageKey}`);
+      if (!target) return;
+      currentPage = pageKey;
+      pageViews.forEach((v) => v.classList.toggle('active', v.id === `page-${pageKey}`));
+      navLinks.forEach((l) => l.classList.toggle('active', l.dataset.page === pageKey));
+      mobileMenu.classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      updateHeaderAppearance();
+      window.dispatchEvent(new CustomEvent('weinova:page-change', { detail: { page: pageKey } }));
+    }
+
+    document.querySelectorAll('.page-trigger').forEach((el) => {
+      el.addEventListener('click', () => navigateTo(el.dataset.page));
+    });
+    window.addEventListener('scroll', updateHeaderAppearance);
+    updateHeaderAppearance();
+
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. COMPLETE 13 FLUTED GRILLE PROFILES (EXACT PDF CATALOG DATA)
+    const grilleProfiles = [
+      { code: 'W128', name: 'Small Slim Grille', dims: '128 × 9 × 3000 mm', cat: 'square', desc: 'Fine, narrow fluted rhythm ideal for subtle textured vertical accents and doors.' },
+      { code: 'W148', name: 'Low Profile Flat Slat', dims: '148 × 10 × 3000 mm', cat: 'square', desc: 'Shallow flat faced slats delivering a restrained linear surface profile.' },
+      { code: 'W156', name: 'Medium Square Slat', dims: '156 × 22 × 3000 mm', cat: 'square', desc: 'Deep 22 mm square ribs creating pronounced architectural shadow lines.' },
+      { code: 'W140 Mini', name: 'Mini Narrow Square Slat', dims: '140 × 16 × 3000 mm', cat: 'square', desc: 'Tightly spaced mini square slats for refined residential and hospitality walls.' },
+      { code: 'W195', name: 'Wide Architectural Slat', dims: '195 × 16 × 3000 mm', cat: 'square', desc: 'Broad asymmetric slat spacing crafted for grand contemporary feature walls.' },
+      { code: 'W144', name: 'Classic Square Slat', dims: '144 × 20 × 3000 mm', cat: 'square', desc: 'Balanced 20 mm deep square grille matched seamlessly to primary wall panels.' },
+      { code: 'W116', name: 'Tall Arch Convex Grille', dims: '116 × 20 × 3000 mm', cat: 'convex', desc: 'Elevated rounded convex ribs bringing sculptural softness to tall elevations.' },
+      { code: 'W50', name: 'Curved Single Bar', dims: '55 × 23 × 3000 mm', cat: 'convex', desc: 'Standalone deep curved slat profile for custom spacing and curved transitions.' },
+      { code: 'W140 Round', name: 'Small Semi Circle Grille', dims: '140 × 16 × 3000 mm', cat: 'convex', desc: 'Compact half round scalloped slats that soften directional interior daylight.' },
+      { code: 'W165', name: 'Large Semi Circle Grille', dims: '165 × 20 × 3000 mm', cat: 'convex', desc: 'Bold half round convex arches suited to hotel lobbies and curved columns.' },
+      { code: 'W60', name: 'Single Concave Arc', dims: '60 × 13 × 3000 mm', cat: 'concave', desc: 'Minimal single concave flute for refined trim transitions and recessed reveals.' },
+      { code: 'W140 Concave', name: 'Inner Concave Arc Grille', dims: '140 × 12 × 3000 mm', cat: 'concave', desc: 'Repeating inward scalloped flutes offering quiet, gallery grade relief.' },
+      { code: 'W145', name: 'Wave Ripple Grille', dims: '145 × 14 × 3000 mm', cat: 'concave', desc: 'Dynamic flowing wave profile that shifts light and shadow across feature walls.' },
+    ];
+
+    const grilleGrid = document.getElementById('grille-spec-grid');
+    function renderGrilles(filter) {
+      const list = filter === 'all' ? grilleProfiles : grilleProfiles.filter((g) => g.cat === filter);
+      grilleGrid.innerHTML = list.map((g) => `
+        <div class="bg-concrete border border-hairline p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-baseline justify-between gap-3 pb-3 border-b border-hairline">
+              <span class="font-display text-[22px] font-medium text-ink">${g.code}</span>
+              <span class="text-[12px] text-bronze">${g.dims}</span>
+            </div>
+            <h3 class="mt-4 font-display text-[17px] font-normal text-ink">${g.name}</h3>
+            <p class="mt-2 text-[13px] text-muted leading-[1.65]">${g.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-hairline text-[11px] uppercase tracking-[0.08em] text-muted">
+            Same Color Matching Available
+          </div>
+        </div>
+      `).join('');
+    }
+    if (grilleGrid) renderGrilles('all');
+
+    const grilleFilters = document.querySelectorAll('.grille-filter');
+    grilleFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.gfilter;
+        renderGrilles(f);
+        grilleFilters.forEach((b) => {
+          const active = b.dataset.gfilter === f;
+          b.classList.toggle('text-ink', active);
+          b.classList.toggle('border-b', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('text-muted', !active);
+        });
+      });
+    });
+
+    // 3. PROFILE PHOTO GALLERY FILTER
+    const profileFilters = document.querySelectorAll('.profile-filter');
+    const profileCards = document.querySelectorAll('.profile-card');
+    profileFilters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        profileCards.forEach((card) => {
+          const cat = card.dataset.cat;
+          const show = filter === 'all' || cat === filter || cat === 'all';
+          card.classList.toggle('hidden', !show);
+        });
+        profileFilters.forEach((b) => {
+          const active = b.dataset.filter === filter;
+          b.classList.toggle('text-ink', active);
+          b.classList.toggle('border-b', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('text-muted', !active);
+        });
+      });
+    });
+
+    // 4. 3D ANATOMY SWITCHER (SYSTEMS PAGE)
+    const craftData = {
+      honeycomb: {
+        img: './assets/images/04_exploded_honeycomb.jpg',
+        alt: 'Exploded 3D architectural honeycomb panel showing matte stone top sheet, aluminum hexagonal core, and backing sheet',
+        title: 'Honeycomb Panel Anatomy',
+        tag: 'Lightweight · High Flatness',
+        layers: 'Matte stone or HPL skin · Anodized aluminum honeycomb core · Structural metallic backing',
+        app: 'Oversized lobby walls, double height spans, lightweight column cladding',
+      },
+      wallsystem: {
+        img: './assets/images/05_exploded_wall_system.jpg',
+        alt: 'Exploded 3D modular wall panel system showing oak laminate, interlocking solid core, bronze LED trim, and concealed subframe',
+        title: 'Wall Panel System Anatomy',
+        tag: 'Interlocking · Concealed Subframe',
+        layers: 'Hot laminated film · Bamboo, Carbon Crystal, or Sea Rock core · CNC interlocking edge · Concealed aluminum rail',
+        app: 'Commercial interiors, executive suites, luxury hospitality & residential millwork',
+      },
+      cutaway: {
+        img: './assets/images/06_curved_cross_section.jpg',
+        alt: 'Architectural 3D cross section showing solid thermal bent Carbon Crystal and Sea Rock boards forming inner concave and outer convex curves with interlocking joints and anodized metal trims',
+        title: 'Curved & Angled Panel Cross Section',
+        tag: 'Thermal Bent Core · Interlocking & V Groove',
+        layers: 'Solid Carbon Crystal & Sea Rock boards · Hollow Bamboo Core miter fold · Interlocking seam · Anodized bronze & LED trim profiles',
+        app: 'Seamless concave and convex curves, angled architectural pillars, and continuous interlocking walls',
+      },
+      radius: {
+        img: './assets/images/03_curved_wall_system.jpg',
+        alt: 'Seamless thermal bent curved warm oak wall panel sweeping smoothly around a corner with brushed bronze LED line',
+        title: 'Thermal Bent Smooth Radius',
+        tag: 'Convex & Concave · Zero Seam',
+        layers: 'Thermal formed seamless outer or inner arc · Continuous woodgrain laminate · Brushed bronze skirting',
+        app: 'Cylindrical column cladding, organic curved corridors, seamless architectural transitions',
+      },
+    };
+    const craftButtons = document.querySelectorAll('.craft-row');
+    const craftPhoto = document.getElementById('craft-photo');
+    craftButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.craft;
+        const item = craftData[key];
+        if (!item) return;
+        craftPhoto.style.opacity = '0.35';
+        setTimeout(() => {
+          craftPhoto.src = item.img;
+          craftPhoto.alt = item.alt;
+          craftPhoto.style.opacity = '1';
+        }, 120);
+        document.getElementById('craft-title').textContent = item.title;
+        document.getElementById('craft-spec-tag').textContent = item.tag;
+        document.getElementById('craft-layers').textContent = item.layers;
+        document.getElementById('craft-app').textContent = item.app;
+        craftButtons.forEach((b) => b.classList.toggle('active', b.dataset.craft === key));
+      });
+    });
+
+    // 5. CUSTOM HEIGHT PRESETS (ELEVATION PAGE)
+    const heightSpecs = {
+      '2.6': {
+        img: './assets/images/21_height_2600mm.jpg',
+        alt: 'Modern luxury apartment living room with 2.6 meter floor to ceiling oak wall panels',
+        caption: '2.6 m Residential Elevation · 600 to 1,220 mm Width',
+        core: 'Bamboo Core or Carbon Crystal Board',
+        seams: 'Zero · Continuous Floor to Ceiling Cut',
+        space: 'Modern residences, private apartments & hotel suites',
+      },
+      '3.0': {
+        img: './assets/images/22_height_3000mm.jpg',
+        alt: 'Executive boardroom with 3.0 meter floor to ceiling walnut and travertine wall panels',
+        caption: '3.0 m Executive Elevation · Single Uninterrupted Span',
+        core: 'Carbon Crystal or Sea Rock Big Board (900 to 1,220 mm)',
+        seams: 'Zero · Continuous Grain Match',
+        space: 'Executive offices & boutique hospitality',
+      },
+      '3.5': {
+        img: './assets/images/23_height_3500mm.jpg',
+        alt: 'Tall luxury living gallery with 3.5 meter floor to ceiling oak wall panels',
+        caption: '3.5 m High Ceiling Elevation · Custom 600 mm Panel Span',
+        core: 'Sea Rock Mineral Board or Honeycomb Core',
+        seams: 'Zero Horizontal Joints · Superior Flat Rigidity',
+        space: 'High ceiling villas, galleries & brand showrooms',
+      },
+      '4.5': {
+        img: './assets/images/24_height_4500mm.jpg',
+        alt: 'Grand 4.5 meter hotel atrium lobby featuring monumental limestone honeycomb and curved wood wall panels',
+        caption: '4.5 m Grand Lobby Elevation · Maximum Custom Height',
+        core: 'Architectural Honeycomb or 4,500 mm Custom Panel',
+        seams: 'Uninterrupted Full Height Cladding · Concealed Subframe',
+        space: 'Commercial towers, hotel lobbies & flagship venues',
+      },
+    };
+    const heightBtns = document.querySelectorAll('.height-btn');
+    const elevPhoto = document.getElementById('elev-photo');
+    heightBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const h = btn.dataset.height;
+        const spec = heightSpecs[h];
+        if (!spec) return;
+        elevPhoto.style.opacity = '0.35';
+        setTimeout(() => {
+          elevPhoto.src = spec.img;
+          elevPhoto.alt = spec.alt;
+          elevPhoto.style.opacity = '1';
+        }, 120);
+        document.getElementById('elev-photo-caption').textContent = spec.caption;
+        document.getElementById('elev-core').textContent = spec.core;
+        document.getElementById('elev-seams').textContent = spec.seams;
+        document.getElementById('elev-space').textContent = spec.space;
+        heightBtns.forEach((b) => {
+          const active = b.dataset.height === h;
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-paper', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('bg-paper', !active);
+          b.classList.toggle('text-ink', !active);
+          b.classList.toggle('border-hairline', !active);
+        });
+      });
+    });
+
+    // 6. MATERIAL FINISH LIBRARY SWITCHER (FINISHES PAGE)
+    const finishData = {
+      wood: {
+        title: 'Wood Grain Series (50 Patterns)',
+        desc: 'Fine vertical oak, smoked walnut, and natural ash textures with synchronized tactile grain. Available for flat panels, thermal bent curves, and acoustic slats.',
+      },
+      stone: {
+        title: 'Stone Grain Series (15 Patterns)',
+        desc: 'Honed Roman travertine, calm limestone, and architectural marble finishes delivering monolithic stone elegance at a fraction of natural slab weight.',
+      },
+      metal: {
+        title: 'Metal Series (16 Patterns)',
+        desc: 'Brushed champagne bronze, titanium grey, and anodized dark brass surfaces engineered for contemporary commercial lobbies and refined accents.',
+      },
+      cloth: {
+        title: 'Fabric Series (47 Patterns)',
+        desc: 'Woven linen and soft textile inspired laminate finishes that bring quiet warmth and acoustic visual softness to hospitality and residential suites.',
+      },
+      solid: {
+        title: 'Solid Color Series (47 Patterns)',
+        desc: 'Velvety matte alabaster, warm sand, stone grey, and deep charcoal laminates with clean anti smudge performance for minimalist elevations.',
+      },
+      embossing: {
+        title: 'Embossing Tactile Series',
+        desc: 'Precision 3D micro fluted and sculpted tactile surfaces crafted to catch directional daylight across uninterrupted full height walls.',
+      },
+    };
+    const finishCards = document.querySelectorAll('.finish-card');
+    finishCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.finish;
+        const item = finishData[key];
+        if (!item) return;
+        document.getElementById('finish-detail-title').textContent = item.title;
+        document.getElementById('finish-detail-desc').textContent = item.desc;
+        finishCards.forEach((c) => {
+          const frame = c.querySelector('.finish-frame');
+          const active = c.dataset.finish === key;
+          frame.classList.toggle('border-2', active);
+          frame.classList.toggle('border-ink', active);
+          frame.classList.toggle('border', !active);
+          frame.classList.toggle('border-hairline', !active);
+        });
+      });
+    });
+
+    // 7. CATALOG DOWNLOAD TOAST
+    let toastTimer = null;
+    const toastEl = document.getElementById('download-toast');
+    const toastText = document.getElementById('download-toast-text');
+    document.querySelectorAll('.download-doc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const docName = btn.dataset.doc;
+        toastText.textContent = `Prepared "${docName}" summary for download. Contact spec@weinova.com for full high resolution CAD files.`;
+        toastEl.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 4200);
+      });
+    });
+
+    // 8. INQUIRY DRAWER
+    const modal = document.getElementById('inquiry-modal');
+    const openBtns = [
+      document.getElementById('open-inquiry-nav'),
+      document.getElementById('open-inquiry-mobile'),
+      document.getElementById('open-inquiry-hero'),
+      document.getElementById('open-inquiry-profiles'),
+      document.getElementById('open-inquiry-finish'),
+      document.getElementById('open-inquiry-export'),
+      document.getElementById('open-inquiry-catalogs'),
+      document.getElementById('open-inquiry-footer'),
+    ];
+    function openModal() {
+      modal.classList.remove('hidden');
+      mobileMenu.classList.add('hidden');
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+    openBtns.forEach((b) => b && b.addEventListener('click', openModal));
+    document.getElementById('close-inquiry').addEventListener('click', closeModal);
+    document.getElementById('inquiry-backdrop').addEventListener('click', closeModal);
+
+    const selectedSystems = new Set(['Honeycomb Panels']);
+    document.querySelectorAll('.sys-pick').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.sys;
+        if (selectedSystems.has(val) && selectedSystems.size > 1) {
+          selectedSystems.delete(val);
+        } else {
+          selectedSystems.add(val);
+        }
+        const isSel = selectedSystems.has(val);
+        btn.classList.toggle('bg-ink', isSel);
+        btn.classList.toggle('text-paper', isSel);
+        btn.classList.toggle('border-ink', isSel);
+        btn.classList.toggle('bg-paper', !isSel);
+        btn.classList.toggle('text-ink', !isSel);
+        btn.classList.toggle('border-hairline', !isSel);
+      });
+    });
+
+    const form = document.getElementById('inquiry-form');
+    const successBox = document.getElementById('inquiry-success');
+    const successMsg = document.getElementById('inquiry-success-msg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const country = document.getElementById('inq-country').value.trim();
+      const systems = Array.from(selectedSystems).join(', ');
+      successMsg.textContent = `Thank you, ${name}. Your sample & specification request (${systems}) for delivery to ${country} has been recorded for the WEINOVA China export desk.`;
+      form.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    });
+    document.getElementById('inquiry-reset').addEventListener('click', () => {
+      form.reset();
+      form.classList.remove('hidden');
+      successBox.classList.add('hidden');
+    });
+  
+  </script>
+</body>
+</html>

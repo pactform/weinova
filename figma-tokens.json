@@ -1,0 +1,46 @@
+{
+  "weinova": {
+    "color": {
+      "paper": {
+        "value": "#F6F5F1",
+        "type": "color"
+      },
+      "concrete": {
+        "value": "#ECEAE4",
+        "type": "color"
+      },
+      "ink": {
+        "value": "#141414",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#6E6B65",
+        "type": "color"
+      },
+      "hairline": {
+        "value": "#DFDDD6",
+        "type": "color"
+      },
+      "bronze": {
+        "value": "#9E8668",
+        "type": "color"
+      }
+    },
+    "fontFamily": {
+      "display": {
+        "value": "Manrope",
+        "type": "fontFamilies"
+      },
+      "body": {
+        "value": "Inter",
+        "type": "fontFamilies"
+      }
+    },
+    "borderRadius": {
+      "sharp": {
+        "value": "0px",
+        "type": "borderRadius"
+      }
+    }
+  }
+}
