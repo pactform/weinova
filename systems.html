@@ -373,19 +373,21 @@
 <button class="text-[13px] hover:opacity-60 cursor-pointer" id="close-inquiry" type="button">Close ×</button>
 </div>
 <h3 class="mt-8 font-display font-light text-[30px] leading-[1.15]">
-          Request a WEINOVA Architectural Sample Box.
+          Request a Sample Box.
         </h3>
-<p class="mt-3 text-[14px] text-muted leading-[1.65]">
-          Select your preferred systems and finishes. Shipped directly from our China export desk to architects, designers, and project contractors worldwide.
+<p class="mt-3 text-[14px] text-muted leading-[1.6]">
+          Select your systems and finishes. Shipped worldwide from China.
         </p>
 <form class="mt-8 space-y-6" id="inquiry-form">
 <div>
 <label class="block text-[12px] text-muted mb-2.5">System Interest</label>
-<div class="grid grid-cols-2 gap-3">
-<button class="sys-pick border border-ink bg-ink text-paper py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Honeycomb Panels" type="button">Honeycomb Panels</button>
-<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Wall Panel Systems" type="button">Wall Panel Systems</button>
-<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="Curved &amp; Bent Panels" type="button">Curved &amp; Bent Panels</button>
-<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer" data-sys="13 Fluted Grille Profiles" type="button">13 Fluted Grille Profiles</button>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="sys-pick border border-ink bg-ink text-paper py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="Honeycomb Panels" type="button">Honeycomb Panels</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="Modular Wall Panels" type="button">Modular Wall Panels</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="Fluted &amp; Grille Profiles" type="button">Fluted &amp; Grille Profiles</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="Color Card" type="button">Color Card</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="PET Marble Murals" type="button">PET Marble Murals</button>
+<button class="sys-pick border border-hairline bg-paper text-ink py-2.5 px-3 text-[12px] text-left cursor-pointer transition-colors" data-sys="Artistic Murals" type="button">Artistic Murals</button>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -404,24 +406,25 @@
 <input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-email" placeholder="studio@domain.com" required="" type="email"/>
 </div>
 <div>
-<label class="block text-[12px] text-muted mb-1.5" for="inq-height">Target Ceiling Height</label>
-<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-height" placeholder="e.g. 3.5m floor to ceiling" type="text"/>
+<label class="block text-[12px] text-muted mb-1.5" for="inq-height">Dimensions / Notes</label>
+<input class="w-full bg-transparent border-b border-ink/40 focus:border-ink outline-none py-2 text-[14px]" id="inq-height" placeholder="e.g. 3.5 m height" type="text"/>
 </div>
 </div>
 <button class="w-full bg-ink text-paper py-3.5 text-[13px] tracking-[0.04em] hover:bg-ink/85 transition-colors cursor-pointer" type="submit">
-            Submit Specification Request
+            Send to WhatsApp →
           </button>
 </form>
 <div class="hidden mt-8 border border-ink bg-concrete p-6" id="inquiry-success">
-<div class="text-[12px] text-bronze font-medium">Request Logged</div>
-<p class="mt-2 text-[14px] leading-[1.65] text-ink" id="inquiry-success-msg"></p>
-<button class="mt-5 text-[12px] border-b border-ink pb-0.5 cursor-pointer" id="inquiry-reset" type="button">
-            Submit Another Request
-          </button>
+<div class="text-[12px] text-bronze font-medium">Opening WhatsApp</div>
+<p class="mt-2 text-[14px] leading-[1.6] text-ink" id="inquiry-success-msg"></p>
+<div class="mt-5 flex flex-wrap items-center gap-5">
+<a class="bg-ink text-paper px-5 py-2.5 text-[12px] tracking-[0.04em] hover:bg-ink/85 transition-colors cursor-pointer" href="https://wa.me/8613660311316" id="inquiry-wa-link" rel="noopener noreferrer" target="_blank">Open WhatsApp →</a>
+<button class="text-[12px] border-b border-ink pb-0.5 cursor-pointer" id="inquiry-reset" type="button">Edit Request</button>
+</div>
 </div>
 </div>
 <div class="pt-10 text-[11px] text-muted">
-        WEINOVA Export Desk · Direct China Dispatch
+        WEINOVA Export Desk · +86 136 6031 1316
       </div>
 </div>
 </div>
@@ -766,14 +769,28 @@
     const form = document.getElementById('inquiry-form');
     const successBox = document.getElementById('inquiry-success');
     const successMsg = document.getElementById('inquiry-success-msg');
-    form.addEventListener('submit', (e) => {
+        form?.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('inq-name').value.trim();
       const country = document.getElementById('inq-country').value.trim();
+      const email = document.getElementById('inq-email').value.trim();
+      const height = document.getElementById('inq-height').value.trim();
       const systems = Array.from(selectedSystems).join(', ');
-      successMsg.textContent = `Thank you, ${name}. Your sample & specification request (${systems}) for delivery to ${country} has been recorded for the WEINOVA China export desk.`;
+      const lines = [
+        'Hello WEINOVA, I would like to request a sample box / project quote.',
+        'Systems: ' + systems,
+        'Name / Studio: ' + name,
+        'Country: ' + country,
+        'Email: ' + email,
+      ];
+      if (height) lines.push('Dimensions / Notes: ' + height);
+      const waUrl = 'https://wa.me/8613660311316?text=' + encodeURIComponent(lines.join('\n'));
+      const waLink = document.getElementById('inquiry-wa-link');
+      if (waLink) waLink.href = waUrl;
+      successMsg.textContent = `Your inquiry for ${systems} is ready to send via WhatsApp (+86 136 6031 1316).`;
       form.classList.add('hidden');
       successBox.classList.remove('hidden');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
     });
     document.getElementById('inquiry-reset').addEventListener('click', () => {
       form.reset();
