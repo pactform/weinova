@@ -178,13 +178,20 @@
       };
       registerFwCards();
 
-      // 3. Image frames (excluding hero bg image, finish card, color card, and feature wall images)
+      // 2d. Collection carousel on index.html (animate as one unified media block so slides aren't individually hidden)
+      const collectionCarousel = main.querySelector('#collection-carousel');
+      if (collectionCarousel) {
+        registerElement(collectionCarousel, { media: true, delay: 60 });
+      }
+
+      // 3. Image frames (excluding hero bg image, finish card, color card, feature wall, and carousel images)
       const images = main.querySelectorAll('img');
       images.forEach((img) => {
         if (img === heroBgImg) return;
         if (img.closest('.finish-card')) return;
         if (img.closest('.cc-card')) return;
         if (img.closest('.fw-card')) return;
+        if (img.closest('#collection-carousel')) return;
 
         let target = img;
         const overflowParent = img.closest('.overflow-hidden');
