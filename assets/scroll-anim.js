@@ -13,7 +13,7 @@
     document.documentElement.classList.add('sa-ready');
 
     const EXCLUDED_SELECTOR =
-      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox, #fw-lightbox';
+      '#site-header, #inquiry-modal, #download-toast, #mobile-menu, #color-card-lightbox, #fw-lightbox, #mb-dock, #mb-studio';
 
     const observer = new IntersectionObserver(
       (entries) => {
