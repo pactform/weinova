@@ -183,11 +183,17 @@
 <button class="cam-preset-btn bg-paper/90 text-ink border border-hairline px-2 sm:px-3 py-2 sm:py-1.5 text-[10px] sm:text-[11px] uppercase tracking-[0.06em] hover:border-ink cursor-pointer transition-colors text-center" data-cam="detail" type="button">Detail Angle</button>
 </div>
 <div class="hidden sm:block bg-paper/90 border border-hairline px-3.5 py-1.5 text-[11px] text-ink pointer-events-none" id="mockup-finish-badge">
-              Drag to Orbit · Scroll to Zoom
+              Drag to Orbit · Right-Drag / Shift to Pan · Scroll to Zoom
             </div>
 </div>
 <!-- Viewport Tools -->
 <div class="sm:absolute sm:top-5 sm:right-5 grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2 z-10">
+<button class="bg-ink text-paper border border-ink px-3 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors text-center" data-mode="orbit" id="btn-3d-orbit" type="button">
+              Orbit
+            </button>
+<button class="bg-paper/90 text-ink border border-hairline px-3 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors text-center" data-mode="pan" id="btn-3d-pan" type="button">
+              Pan
+            </button>
 <button class="bg-paper/90 text-ink border border-hairline px-3 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.08em] hover:border-ink cursor-pointer transition-colors text-center" id="btn-3d-rotate" type="button">
               Auto Rotate
             </button>
@@ -231,7 +237,7 @@
 <div class="pt-5 border-t border-hairline">
 <div class="text-[11px] uppercase tracking-[0.1em] text-muted mb-2">Viewport Controls</div>
 <p class="text-[13px] text-muted leading-[1.6]">
-                Drag to orbit around the wall panel system and scroll to zoom in on joinery details.
+                Drag to orbit, right-drag (or switch to Pan mode) to pan across the top and sides, and scroll to zoom in on joinery details.
               </p>
 </div>
 </div>
@@ -754,6 +760,77 @@
     let customModel = null;
     let isInitialized = false;
     let autoRotate = false;
+    let controlMode = 'orbit';
+
+    const orbitBtn = document.getElementById('btn-3d-orbit');
+    const panBtn = document.getElementById('btn-3d-pan');
+    const rotBtn = document.getElementById('btn-3d-rotate');
+
+    function updateHintBadge() {
+      if (!finishBadge) return;
+      finishBadge.textContent = controlMode === 'pan'
+        ? 'Drag to Pan · Right-Drag to Orbit · Scroll to Zoom'
+        : 'Drag to Orbit · Right-Drag / Shift to Pan · Scroll to Zoom';
+    }
+
+    function setAutoRotate(enabled) {
+      autoRotate = enabled;
+      if (controls) controls.autoRotate = autoRotate;
+      if (rotBtn) {
+        rotBtn.classList.toggle('bg-ink', autoRotate);
+        rotBtn.classList.toggle('text-paper', autoRotate);
+        rotBtn.classList.toggle('border-ink', autoRotate);
+        rotBtn.classList.toggle('bg-paper/90', !autoRotate);
+        rotBtn.classList.toggle('text-ink', !autoRotate);
+        rotBtn.classList.toggle('border-hairline', !autoRotate);
+      }
+    }
+
+    function setControlMode(mode) {
+      controlMode = mode === 'pan' ? 'pan' : 'orbit';
+      if (controlMode === 'pan' && autoRotate) {
+        setAutoRotate(false);
+      }
+      if (controls) {
+        if (controlMode === 'pan') {
+          controls.mouseButtons = {
+            LEFT: THREE.MOUSE.PAN,
+            MIDDLE: THREE.MOUSE.PAN,
+            RIGHT: THREE.MOUSE.ROTATE,
+          };
+          controls.touches = {
+            ONE: THREE.TOUCH.PAN,
+            TWO: THREE.TOUCH.DOLLY_PAN,
+          };
+        } else {
+          controls.mouseButtons = {
+            LEFT: THREE.MOUSE.ROTATE,
+            MIDDLE: THREE.MOUSE.PAN,
+            RIGHT: THREE.MOUSE.PAN,
+          };
+          controls.touches = {
+            ONE: THREE.TOUCH.ROTATE,
+            TWO: THREE.TOUCH.DOLLY_PAN,
+          };
+        }
+      }
+      if (canvas) {
+        canvas.classList.toggle('cursor-move', controlMode === 'pan');
+        canvas.classList.toggle('cursor-grab', controlMode !== 'pan');
+        canvas.classList.toggle('active:cursor-grabbing', controlMode !== 'pan');
+      }
+      [orbitBtn, panBtn].forEach((b) => {
+        if (!b) return;
+        const active = b.dataset.mode === controlMode;
+        b.classList.toggle('bg-ink', active);
+        b.classList.toggle('text-paper', active);
+        b.classList.toggle('border-ink', active);
+        b.classList.toggle('bg-paper/90', !active);
+        b.classList.toggle('text-ink', !active);
+        b.classList.toggle('border-hairline', !active);
+      });
+      updateHintBadge();
+    }
 
     const cameraPresets = {
       main: { pos: [2.75, 1.35, 3.25], target: [0, 0.05, 0] },
@@ -811,7 +888,7 @@
       if (cachedMockup) {
         mainGroup.add(cachedMockup);
         if (activeLabel) activeLabel.textContent = 'Wall Panel System Mock Up';
-        if (finishBadge) finishBadge.textContent = 'Drag to Orbit · Scroll to Zoom';
+        updateHintBadge();
         applyCameraPreset('main');
         return;
       }
@@ -833,7 +910,7 @@
           clearGroup(mainGroup);
           mainGroup.add(root);
           if (activeLabel) activeLabel.textContent = 'Wall Panel System Mock Up';
-          if (finishBadge) finishBadge.textContent = 'Drag to Orbit · Scroll to Zoom';
+          updateHintBadge();
           applyCameraPreset('main');
         },
         (xhr) => {
@@ -908,12 +985,25 @@
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
       controls.enablePan = true;
+      controls.screenSpacePanning = true;
+      controls.panSpeed = 1.0;
       controls.autoRotate = autoRotate;
       controls.autoRotateSpeed = 1.0;
-      controls.minDistance = 1.0;
+      controls.minDistance = 0.45;
       controls.maxDistance = 8.5;
       controls.minPolarAngle = 0.08;
       controls.maxPolarAngle = Math.PI * 0.85;
+      setControlMode(controlMode);
+
+      const minPan = new THREE.Vector3(-2.5, -2.0, -2.5);
+      const maxPan = new THREE.Vector3(2.5, 2.5, 2.5);
+      const panClampVec = new THREE.Vector3();
+      controls.addEventListener('change', () => {
+        panClampVec.copy(controls.target);
+        controls.target.clamp(minPan, maxPan);
+        panClampVec.sub(controls.target);
+        camera.position.sub(panClampVec);
+      });
 
       hemiLight = new THREE.HemisphereLight(0xFFFDF9, 0xD6D1C7, 1.15);
       scene.add(hemiLight);
@@ -1018,16 +1108,11 @@
       });
     });
 
-    const rotBtn = document.getElementById('btn-3d-rotate');
+    orbitBtn?.addEventListener('click', () => setControlMode('orbit'));
+    panBtn?.addEventListener('click', () => setControlMode('pan'));
+
     rotBtn?.addEventListener('click', () => {
-      autoRotate = !autoRotate;
-      if (controls) controls.autoRotate = autoRotate;
-      rotBtn.classList.toggle('bg-ink', autoRotate);
-      rotBtn.classList.toggle('text-paper', autoRotate);
-      rotBtn.classList.toggle('border-ink', autoRotate);
-      rotBtn.classList.toggle('bg-paper/90', !autoRotate);
-      rotBtn.classList.toggle('text-ink', !autoRotate);
-      rotBtn.classList.toggle('border-hairline', !autoRotate);
+      setAutoRotate(!autoRotate);
     });
 
     document.getElementById('btn-3d-reset')?.addEventListener('click', () => {
